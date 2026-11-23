@@ -1,0 +1,423 @@
+{
+  "metadata": {
+    "generated_at": "2026-11-13T09:19:20+00:00",
+    "dataset": "eval/datasets/nimbus_qa.jsonl",
+    "chunk_size": 160
+  },
+  "k": 5,
+  "questions": 27,
+  "summary": {
+    "bm25": {
+      "hit@5": 1.0,
+      "recall@5": 0.9691358024691359,
+      "mrr": 0.9382716049382716,
+      "ndcg@5": 0.9251781079701248
+    }
+  },
+  "per_case": {
+    "fact-01": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/courier_c2.md",
+          "commercial/pricing_2025.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-02": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c2.md",
+          "products/courier_c3.md",
+          "commercial/pricing_2025.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-03": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-04": {
+      "bm25": {
+        "top_docs": [
+          "policies/security_compliance.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c3.md",
+          "products/courier_c2.md",
+          "engineering/fleet_api.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-05": {
+      "bm25": {
+        "top_docs": [
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "policies/security_compliance.md",
+          "commercial/support_sla.md",
+          "products/courier_c2.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-06": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c2.md",
+          "commercial/pricing_2025.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-07": {
+      "bm25": {
+        "top_docs": [
+          "policies/employee_handbook.md",
+          "policies/security_compliance.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/sweep_s1.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-08": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/support_sla.md",
+          "products/courier_c3.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-09": {
+      "bm25": {
+        "top_docs": [
+          "products/sweep_s1.md",
+          "commercial/pricing_2025.md",
+          "policies/security_compliance.md",
+          "engineering/fleet_api.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-10": {
+      "bm25": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-01": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api.md",
+          "policies/security_compliance.md",
+          "products/courier_c3.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-02": {
+      "bm25": {
+        "top_docs": [
+          "engineering/firmware_release_notes.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c2.md",
+          "products/courier_c3.md",
+          "products/sweep_s1.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      }
+    },
+    "multi-03": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/support_sla.md",
+          "products/courier_c2.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/pricing_2025.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-04": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "policies/employee_handbook.md",
+          "commercial/support_sla.md",
+          "products/sweep_s1.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    "multi-05": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/price_update_2026.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api.md",
+          "policies/employee_handbook.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      }
+    },
+    "num-01": {
+      "bm25": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/courier_c3.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-02": {
+      "bm25": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/courier_c3.md",
+          "products/courier_c2.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-03": {
+      "bm25": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "commercial/support_sla.md",
+          "policies/security_compliance.md",
+          "policies/employee_handbook.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    "num-04": {
+      "bm25": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/support_sla.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c2.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-05": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/support_sla.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c3.md",
+          "products/courier_c2.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-06": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c2.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3.md",
+          "commercial/pricing_2025.md",
+          "commercial/support_sla.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-07": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/pricing_2025.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c2.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    "num-08": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "policies/employee_handbook.md",
+          "engineering/fleet_api.md",
+          "engineering/firmware_release_notes.md",
+          "products/sweep_s1.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-01": {
+      "bm25": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/support_sla.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3.md",
+          "policies/security_compliance.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
+      }
+    },
+    "time-02": {
+      "bm25": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "commercial/support_sla.md",
+          "policies/security_compliance.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    "time-03": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c2.md",
+          "commercial/pricing_2025.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c3.md",
+          "policies/security_compliance.md"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-04": {
+      "bm25": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c2.md",
+          "policies/security_compliance.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    }
+  }
+}

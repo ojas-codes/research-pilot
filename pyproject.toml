@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "research-pilot"
+version = "0.2.0"
+description = "Agentic RAG over private documents: hybrid retrieval, a tool-using Claude agent, tracing and evaluation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "anthropic>=2.8",
+  "jsonschema>=4.20",
+  "numpy>=1.26",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "pypdf>=5.0",
+  "rich>=13.7",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dense = ["fastembed>=0.4"]
+ui = ["streamlit>=1.40", "pandas>=2.2"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11", "types-jsonschema"]
+
+[project.scripts]
+rp = "research_pilot.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/research_pilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+files = ["src/research_pilot"]
+plugins = ["pydantic.mypy"]
+
+[tool.coverage.run]
+source = ["research_pilot"]
+omit = ["src/research_pilot/cli.py"]

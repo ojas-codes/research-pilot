@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.cache/
+.traces/
+reports-ci/
+.env
+*.egg-info/
+
+# Personal files
+Ojas_Malhotra_CV*
