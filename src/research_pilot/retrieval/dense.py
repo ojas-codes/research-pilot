@@ -49,7 +49,7 @@ class FastEmbedEmbedder:
 
 def _normalize(m: np.ndarray) -> np.ndarray:
     norms = np.linalg.norm(m, axis=-1, keepdims=True)
-    return m / np.clip(norms, 1e-12, None)
+    return np.asarray(m / np.clip(norms, 1e-12, None), dtype=np.float32)
 
 
 class DenseRetriever:
@@ -78,8 +78,14 @@ class DenseRetriever:
     def _load_or_embed(self, cache_dir: Path | None) -> np.ndarray:
         path = cache_dir / "embeddings" / f"{self._cache_key()}.npy" if cache_dir else None
         if path and path.exists():
-            logger.info("Loaded cached embeddings from %s", path)
-            return np.load(path)
+            try:
+                cached = np.asarray(np.load(path), dtype=np.float32)
+                if cached.ndim == 2 and cached.shape[0] == len(self.chunks):
+                    logger.info("Loaded cached embeddings from %s", path)
+                    return cached
+                logger.warning("Ignoring embedding cache %s with unexpected shape %s", path, cached.shape)
+            except (OSError, ValueError) as e:
+                logger.warning("Ignoring corrupted embedding cache %s: %s", path, e)
         vectors = self.embedder.embed_documents([c.text_for_embedding() for c in self.chunks])
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -87,6 +93,8 @@ class DenseRetriever:
         return vectors
 
     def search(self, query: str, k: int = 5, doc_filter: str | None = None) -> list[SearchResult]:
+        if k <= 0:
+            return []
         q = _normalize(self.embedder.embed_query(query)[None, :])[0]
         scores = self.matrix @ q
         order = np.argsort(-scores)

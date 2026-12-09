@@ -77,3 +77,21 @@ def test_agent_eval_with_judge(kb, settings, tmp_path):
     assert result["summary"]["overall"]["n"] == 2
     md = write_report("agent", result, tmp_path, {"model": "test"}).read_text()
     assert "| overall |" in md and "## Failures" in md
+
+
+def test_evaluate_retrieval_handles_empty_answerable(kb):
+    unanswerable = [c for c in load_dataset(DATASET) if not c.answerable]
+    res = evaluate_retrieval(kb, unanswerable, k=5)
+    assert res["questions"] == 0
+    assert res["summary"]["bm25"]["hit@5"] == 0.0
+
+
+def test_evaluate_agent_concurrent_workers(kb, settings):
+    cases = load_dataset(DATASET)[:3]
+
+    def make():
+        return ResearchAgent(kb, settings, client=FakeClaude([response([text_block("12 hours.")], "end_turn")]))
+
+    result = evaluate_agent(make, cases, LLMJudge("j", client=FakeJudgeClient("correct")), workers=2)
+    assert [c["id"] for c in result["cases"]] == [c.id for c in cases]
+    assert result["summary"]["overall"]["accuracy"] == 1.0

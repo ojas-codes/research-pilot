@@ -56,11 +56,11 @@ _STOPWORDS = frozenset(
         "your",
     ]
 )
-_TOKEN_RE = re.compile(r"[a-z0-9]+(?:\.[0-9]+)*")
+_TOKEN_RE = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
 
 
 def tokenize(text: str) -> list[str]:
-    """Lowercase tokens, keeping version numbers like "4.2.1" intact, minus stopwords."""
+    """Lowercase tokens, keeping version numbers ("4.2.1") and IDs ("B-2207") intact, minus stopwords."""
     out = []
     for tok in _TOKEN_RE.findall(text.lower()):
         if tok in _STOPWORDS:
@@ -92,7 +92,11 @@ class BM25Retriever:
         self._idf = {t: math.log(1 + (n - f + 0.5) / (f + 0.5)) for t, f in df.items()}
 
     def search(self, query: str, k: int = 5, doc_filter: str | None = None) -> list[SearchResult]:
+        if k <= 0:
+            return []
         terms = tokenize(query)
+        if not terms:
+            return []
         scored = []
         for chunk, tf, dl in zip(self.chunks, self._tfs, self._lens, strict=True):
             if doc_filter and chunk.doc_id != doc_filter:

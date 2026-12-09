@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import ast
+import html
 import json
+import math
 import operator
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any, cast
@@ -87,33 +90,80 @@ _BIN_OPS: dict[type, Callable[[Any, Any], Any]] = {
     ast.Pow: operator.pow,
 }
 _UNARY_OPS: dict[type, Callable[[Any], Any]] = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+_SAFE_FUNCS: dict[str, Callable[..., float]] = {
+    "abs": abs,
+    "round": round,
+    "min": min,
+    "max": max,
+}
+_MAX_EXPR_LEN = 256
+_MAX_AST_NODES = 64
+_MAX_ABS_VALUE = 1e18
+
+
+_THOUSANDS_COMMA_RE = re.compile(r"(?<=\d),(?=\d{3}\b)")
 
 
 def safe_eval(expression: str) -> float:
-    """Evaluate arithmetic by walking the AST. Names, calls and attributes are rejected."""
+    """Evaluate arithmetic by walking the AST. Names, attributes and arbitrary calls are rejected."""
+    if len(expression) > _MAX_EXPR_LEN:
+        raise ToolError(f"Expression too long (max {_MAX_EXPR_LEN} characters)")
+
+    def _check_finite(val: float) -> float:
+        if isinstance(val, float) and not math.isfinite(val):
+            raise ToolError("Result is not finite")
+        if abs(val) > _MAX_ABS_VALUE:
+            raise ToolError("Result exceeds safe magnitude limit")
+        return val
 
     def ev(node: ast.AST) -> float:
         if isinstance(node, ast.Expression):
             return ev(node.body)
         if isinstance(node, ast.Constant) and type(node.value) in (int, float):
-            return cast(float, node.value)
+            return _check_finite(cast(float, node.value))
         if isinstance(node, ast.BinOp) and type(node.op) in _BIN_OPS:
             left, right = ev(node.left), ev(node.right)
-            if isinstance(node.op, ast.Pow) and abs(right) > 64:
-                raise ToolError("Exponent too large")
-            return _BIN_OPS[type(node.op)](left, right)
+            if isinstance(node.op, ast.Pow):
+                if abs(right) > 64:
+                    raise ToolError("Exponent too large")
+                if abs(left) > 1 and abs(right) * math.log10(abs(left)) > 18:
+                    raise ToolError("Result exceeds safe magnitude limit")
+            return _check_finite(_BIN_OPS[type(node.op)](left, right))
         if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY_OPS:
-            return _UNARY_OPS[type(node.op)](ev(node.operand))
+            return _check_finite(_UNARY_OPS[type(node.op)](ev(node.operand)))
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id in _SAFE_FUNCS
+            and not node.keywords
+            and node.args
+        ):
+            args = [ev(a) for a in node.args]
+            fn = _SAFE_FUNCS[node.func.id]
+            if node.func.id == "round":
+                if len(args) > 2:
+                    raise ToolError("round() takes 1 or 2 arguments")
+                if len(args) == 2:
+                    return _check_finite(float(round(args[0], int(args[1]))))
+                return _check_finite(float(round(args[0])))
+            if node.func.id == "abs" and len(args) != 1:
+                raise ToolError("abs() takes exactly 1 argument")
+            return _check_finite(float(fn(*args)))
         raise ToolError(f"Unsupported element in expression: {type(node).__name__}")
 
     try:
-        tree = ast.parse(expression.replace(",", ""), mode="eval")
+        normalized = _THOUSANDS_COMMA_RE.sub("", expression)
+        tree = ast.parse(normalized, mode="eval")
     except SyntaxError as e:
         raise ToolError(f"Invalid expression: {e.msg}") from e
+    if sum(1 for _ in ast.walk(tree)) > _MAX_AST_NODES:
+        raise ToolError("Expression too complex")
     try:
         return ev(tree)
     except ZeroDivisionError as e:
         raise ToolError("Division by zero") from e
+    except OverflowError as e:
+        raise ToolError("Numeric overflow") from e
 
 
 def _format_number(x: float) -> str:
@@ -148,8 +198,10 @@ class ToolBox:
 
     @staticmethod
     def _render(chunk_id: str, source: str, text: str, score: float | None = None) -> str:
+        safe_id = html.escape(chunk_id, quote=True)
+        safe_src = html.escape(source, quote=True)
         score_attr = f' score="{score:.3f}"' if score is not None else ""
-        return f'<passage chunk_id="{chunk_id}" source="{source}"{score_attr}>\n{text}\n</passage>'
+        return f'<passage chunk_id="{safe_id}" source="{safe_src}"{score_attr}>\n{text}\n</passage>'
 
     def _search(self, inp: dict[str, Any]) -> ToolOutput:
         doc = inp.get("document")

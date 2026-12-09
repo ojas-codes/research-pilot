@@ -76,3 +76,50 @@ def test_neighbors(kb):
 def test_bm25_rejects_empty():
     with pytest.raises(ValueError):
         BM25Retriever([])
+
+
+def test_tokenize_preserves_hyphenated_identifiers():
+    tokens = tokenize("Check lot B-2207 and IR-2025-11 on NIM-2.1")
+    assert "b-2207" in tokens
+    assert "ir-2025-11" in tokens
+    assert "nim-2.1" in tokens
+
+
+def test_lexical_reranker_and_rerank_mode(settings, monkeypatch):
+    from tests.conftest import HashEmbedder
+
+    from research_pilot.retrieval import LexicalCrossReranker, RerankerUnavailable, build_knowledge_base, index
+
+    def no_onnx(*a, **k):
+        raise RerankerUnavailable("no onnx")
+
+    monkeypatch.setattr(index, "FastEmbedReranker", no_onnx)
+    kb_r = build_knowledge_base(settings, mode="rerank", embedder=HashEmbedder())
+    assert "rerank" in kb_r.available_modes
+    hits = kb_r.search("lot B-2207 battery swelling", k=3, mode="rerank")
+    assert hits and hits[0].chunk.doc_id == "incidents/IR-2025-11_battery_recall.pdf"
+    assert hits[0].ranks["rerank"] == 1
+
+    # Direct reranker sanity check on empty input.
+    assert LexicalCrossReranker().rerank("query", [], top_k=3) == []
+
+
+def test_unknown_retrieval_mode_raises(kb):
+    with pytest.raises(ValueError, match="Unknown retrieval mode"):
+        kb.search("battery", mode="nonexistent")
+
+
+def test_corrupted_embedding_cache_is_rebuilt(tmp_path):
+    from tests.conftest import HashEmbedder
+
+    from research_pilot.retrieval import DenseRetriever
+
+    chunks = [_chunk(0, "alpha beta"), _chunk(1, "gamma delta")]
+    emb = HashEmbedder()
+    r1 = DenseRetriever(chunks, emb, cache_dir=tmp_path)
+    cache_files = list((tmp_path / "embeddings").glob("*.npy"))
+    assert len(cache_files) == 1
+    cache_files[0].write_bytes(b"corrupted-not-numpy")
+
+    r2 = DenseRetriever(chunks, emb, cache_dir=tmp_path)
+    assert r2.matrix.shape == r1.matrix.shape

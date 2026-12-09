@@ -37,7 +37,14 @@ class HashEmbedder:
 @pytest.fixture(scope="session")
 def settings(tmp_path_factory: pytest.TempPathFactory) -> Settings:
     tmp = tmp_path_factory.mktemp("rp")
-    return Settings(docs_dir=CORPUS, cache_dir=tmp / "cache", trace_dir=tmp / "traces", max_steps=4)
+    return Settings(
+        docs_dir=CORPUS,
+        cache_dir=tmp / "cache",
+        trace_dir=tmp / "traces",
+        max_steps=4,
+        max_retries=0,
+        retry_base_delay_s=0.0,
+    )
 
 
 @pytest.fixture(scope="session")

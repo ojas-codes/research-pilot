@@ -5,11 +5,14 @@ streamlit run app/streamlit_app.py
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
 import re
+import shutil
 import tempfile
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -19,9 +22,11 @@ import streamlit as st
 
 from research_pilot import __version__
 from research_pilot.agent import (
+    CITATION_RE,
     AgentResult,
     Completed,
     Conversation,
+    DemoResearchAgent,
     ResearchAgent,
     TextDelta,
     ToolCall,
@@ -85,6 +90,7 @@ def load_kb(docs_dir: str, mode: str, signature: tuple[Any, ...]) -> KnowledgeBa
 
 
 def init_state() -> None:
+    st.session_state.setdefault("sid", uuid.uuid4().hex[:12])
     st.session_state.setdefault("conversation", Conversation())
     st.session_state.setdefault("turns", [])  # list of {"question": str, "result": AgentResult}
 
@@ -108,7 +114,7 @@ def number_citations(answer: str, citations: list[str]) -> str:
         n = index.get(m.group(1))
         return f'<span class="rp-cite">{n}</span>' if n else ""
 
-    return re.sub(r"\[([^\[\]\s]+#\d+)\]", repl, answer)
+    return CITATION_RE.sub(repl, answer)
 
 
 def render_sources(kb: KnowledgeBase, citations: list[str]) -> None:
@@ -182,21 +188,29 @@ def sidebar(settings: Settings) -> tuple[KnowledgeBase, Settings]:
             accept_multiple_files=True,
             help="Uploaded files replace the sample corpus for this session.",
         )
+        retrieval_options = ["hybrid", "rerank", "bm25", "dense"]
+        default_idx = (
+            retrieval_options.index(settings.retrieval_mode) if settings.retrieval_mode in retrieval_options else 0
+        )
         mode = st.selectbox(
             "Retrieval",
-            ["hybrid", "bm25", "dense"],
-            index=["hybrid", "bm25", "dense"].index(settings.retrieval_mode),
-            help="Hybrid fuses BM25 and embedding search with reciprocal rank fusion.",
+            retrieval_options,
+            index=default_idx,
+            help="Hybrid fuses BM25 + embeddings (RRF); Rerank adds second-stage cross-reranking.",
         )
 
         if uploads:
-            folder = Path(tempfile.gettempdir()) / f"rp_uploads_{st.session_state.get('sid', 'x')}"
-            folder.mkdir(exist_ok=True)
-            for old in folder.iterdir():
-                old.unlink()
+            folder = Path(tempfile.gettempdir()) / f"rp_uploads_{st.session_state['sid']}"
+            if folder.exists():
+                shutil.rmtree(folder, ignore_errors=True)
+            folder.mkdir(parents=True, exist_ok=True)
+            hashes = []
             for f in uploads:
-                (folder / Path(f.name).name).write_bytes(f.getvalue())
-            docs_dir, sig = str(folder), tuple(sorted((f.name, f.size) for f in uploads))
+                raw = f.getvalue()
+                safe_name = Path(f.name).name
+                (folder / safe_name).write_bytes(raw)
+                hashes.append((safe_name, hashlib.sha256(raw).hexdigest()[:16]))
+            docs_dir, sig = str(folder), tuple(sorted(hashes))
         else:
             docs_dir, sig = str(settings.docs_dir), ()
         kb = load_kb(docs_dir, mode, sig)
@@ -212,24 +226,37 @@ def sidebar(settings: Settings) -> tuple[KnowledgeBase, Settings]:
 
         st.divider()
         st.markdown("**Agent**")
-        effort = st.select_slider("Reasoning effort", ["low", "medium", "high", "xhigh"], value=settings.effort)
+        demo_default = settings.demo_mode or not api_configured()
+        demo_mode = st.toggle(
+            "Offline Demo Mode",
+            value=demo_default,
+            help="Runs real retrieval + calculator tools with extractive citations and zero API calls.",
+        )
+        effort = st.select_slider("Reasoning effort", ["low", "medium", "high", "xhigh", "max"], value=settings.effort)
         max_steps = st.slider("Max model calls", 2, 15, settings.max_steps)
         if st.button("New conversation", use_container_width=True):
             st.session_state.conversation = Conversation()
             st.session_state.turns = []
             st.rerun()
-        st.caption(f"Model: `{settings.model}`")
-    return kb, settings.model_copy(update={"effort": effort, "max_steps": max_steps})
+        st.caption(f"Model: `{'demo-extractive' if demo_mode else settings.model}`")
+    return kb, settings.model_copy(update={"effort": effort, "max_steps": max_steps, "demo_mode": demo_mode})
 
 
 # ------------------------------------------------------------------ tabs
 
 
 def assistant_tab(kb: KnowledgeBase, settings: Settings) -> None:
-    if not api_configured():
+    if settings.demo_mode:
         st.markdown(
-            '<div class="rp-warn">No API key found. Set <code>ANTHROPIC_API_KEY</code> and restart '
-            "to chat. The Retrieval Lab works without one.</div>",
+            '<div class="rp-warn"><b>Offline Demo Mode active.</b> Answers use real hybrid retrieval, '
+            "the calculator tool, and verified citations with no API calls. Set <code>ANTHROPIC_API_KEY</code> "
+            "and disable Demo Mode in the sidebar for full Claude synthesis.</div>",
+            unsafe_allow_html=True,
+        )
+    elif not api_configured():
+        st.markdown(
+            '<div class="rp-warn">No API key found. Enable <b>Offline Demo Mode</b> in the sidebar or set '
+            "<code>ANTHROPIC_API_KEY</code> and restart to chat.</div>",
             unsafe_allow_html=True,
         )
 
@@ -250,7 +277,12 @@ def assistant_tab(kb: KnowledgeBase, settings: Settings) -> None:
 
     with st.chat_message("user"):
         st.markdown(question)
-    agent = ResearchAgent(kb, settings, trace_store=TraceStore(settings.trace_dir))
+    store = TraceStore(settings.trace_dir)
+    agent: ResearchAgent | DemoResearchAgent = (
+        DemoResearchAgent(kb, settings, trace_store=store)
+        if settings.demo_mode
+        else ResearchAgent(kb, settings, trace_store=store)
+    )
     with st.chat_message("assistant"):
         status = st.status("Researching...", expanded=True)
         answer_box = st.empty()
@@ -375,7 +407,12 @@ def evaluation_tab() -> None:
         st.caption(" · ".join(f"{k}: {v}" for k, v in meta.items()))
         s = data["summary"]
         table = {"overall": s["overall"], **s["by_category"]} if "overall" in s else s
-        st.dataframe(pd.DataFrame(table).T.round(3), use_container_width=True)
+        df = pd.DataFrame(table).T.round(3)
+        st.dataframe(df, use_container_width=True)
+        if "overall" in s and "accuracy" in df.columns:
+            st.bar_chart(df[["accuracy", "strict_accuracy"]])
+        elif "overall" not in s and len(df) > 1:
+            st.bar_chart(df)
     if not shown:
         st.info("No reports yet. Run `rp eval retrieval` (offline) or `rp eval agent`.")
     else:

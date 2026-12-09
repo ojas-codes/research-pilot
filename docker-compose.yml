@@ -1,0 +1,47 @@
+services:
+  api:
+    build: .
+    command: ["rp", "serve", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      RP_MODEL: ${RP_MODEL:-claude-opus-5-5}
+      RP_RETRIEVAL_MODE: ${RP_RETRIEVAL_MODE:-hybrid}
+      RP_RERANK_ENABLED: ${RP_RERANK_ENABLED:-true}
+      RP_DEMO_MODE: ${RP_DEMO_MODE:-false}
+    volumes:
+      - rp-cache:/app/.cache
+      - rp-traces:/app/.traces
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "8501:8501"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      RP_MODEL: ${RP_MODEL:-claude-opus-5-5}
+      RP_RETRIEVAL_MODE: ${RP_RETRIEVAL_MODE:-hybrid}
+      RP_RERANK_ENABLED: ${RP_RERANK_ENABLED:-true}
+      RP_DEMO_MODE: ${RP_DEMO_MODE:-false}
+    volumes:
+      - rp-cache:/app/.cache
+      - rp-traces:/app/.traces
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  rp-cache:
+  rp-traces:

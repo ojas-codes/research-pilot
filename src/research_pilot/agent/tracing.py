@@ -1,14 +1,18 @@
-"""Lightweight run tracing: spans, token usage and cost, persisted as JSON Lines."""
+"""Lightweight run tracing: spans, token usage, cost, JSONL persistence and optional OpenTelemetry export."""
 
 from __future__ import annotations
 
 import json
+import logging
 import time
 import uuid
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 # USD per million tokens. Cache-write prices are estimates (1.25x input); verify against
 # https://platform.claude.com/docs/en/about-claude/pricing before relying on cost figures.
@@ -17,6 +21,19 @@ PRICING: dict[str, dict[str, float]] = {
     "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_read": 0.10, "cache_write": 2.50},
     "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125},
 }
+
+
+def otel_span(name: str, enabled: bool = False, **attributes: Any) -> AbstractContextManager[Any]:
+    """Start an OpenTelemetry span when ``enabled`` is True and ``opentelemetry-api`` is installed."""
+    if not enabled:
+        return nullcontext()
+    try:
+        from opentelemetry import trace as otel_trace
+    except ImportError:  # pragma: no cover
+        return nullcontext()
+    tracer = otel_trace.get_tracer("research_pilot")
+    safe_attrs = {k: (v if isinstance(v, (bool, str, int, float)) else str(v)) for k, v in attributes.items()}
+    return tracer.start_as_current_span(name, attributes=safe_attrs)
 
 
 @dataclass
@@ -116,9 +133,30 @@ class TraceStore:
             return []
         rows: list[dict[str, Any]] = []
         for path in sorted(self.directory.glob("traces-*.jsonl"), reverse=True):
-            for line in reversed(path.read_text(encoding="utf-8").splitlines()):
-                if line.strip():
+            for line_no, line in enumerate(reversed(path.read_text(encoding="utf-8").splitlines()), start=1):
+                if not line.strip():
+                    continue
+                try:
                     rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    logger.warning("Skipping malformed trace line %d in %s", line_no, path)
+                    continue
                 if len(rows) >= limit:
                     return rows
         return rows
+
+    def get(self, trace_id: str) -> dict[str, Any] | None:
+        """Look up a single trace by id across stored JSONL files."""
+        if not self.directory.is_dir():
+            return None
+        for path in sorted(self.directory.glob("traces-*.jsonl"), reverse=True):
+            for line in reversed(path.read_text(encoding="utf-8").splitlines()):
+                if not line.strip():
+                    continue
+                try:
+                    row: dict[str, Any] = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if row.get("trace_id") == trace_id:
+                    return row
+        return None

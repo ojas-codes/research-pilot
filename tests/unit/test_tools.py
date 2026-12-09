@@ -59,3 +59,36 @@ def test_read_chunk_with_neighbors_and_list_documents(kb):
 
 def test_calculator_formats_output(kb):
     assert ToolBox(kb).run("calculator", {"expression": "8 * 420 * 12"}).content == "40,320"
+
+
+@pytest.mark.parametrize(
+    "expr,expected",
+    [
+        ("round(10 / 3, 2)", 3.33),
+        ("abs(-42.5)", 42.5),
+        ("min(10, 4, 8)", 4),
+        ("max(10, 4, 8)", 10),
+    ],
+)
+def test_safe_eval_math_helpers(expr, expected):
+    assert safe_eval(expr) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "expr",
+    [
+        "1 + " * 100 + "1",
+        "999999999 ** 10",
+        "round(1, 2, 3)",
+        "abs(1, 2)",
+    ],
+)
+def test_safe_eval_dos_and_arg_guards(expr):
+    with pytest.raises(ToolError):
+        safe_eval(expr)
+
+
+def test_render_escapes_xml_attributes():
+    rendered = ToolBox._render('doc"1.md#0', 'Title "Quoted" <Tag>', "Body text")
+    assert 'chunk_id="doc&quot;1.md#0"' in rendered
+    assert 'source="Title &quot;Quoted&quot; &lt;Tag&gt;"' in rendered

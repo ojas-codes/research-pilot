@@ -1,4 +1,5 @@
 from .core import (
+    CITATION_RE,
     AgentEvent,
     AgentResult,
     Completed,
@@ -9,16 +10,19 @@ from .core import (
     ToolResult,
     ToolStep,
 )
+from .demo import DemoResearchAgent
 from .tools import TOOL_SCHEMAS, ToolBox, ToolError, safe_eval
-from .tracing import PRICING, Trace, TraceStore, Usage
+from .tracing import PRICING, Trace, TraceStore, Usage, otel_span
 
 __all__ = [
+    "CITATION_RE",
     "PRICING",
     "TOOL_SCHEMAS",
     "AgentEvent",
     "AgentResult",
     "Completed",
     "Conversation",
+    "DemoResearchAgent",
     "ResearchAgent",
     "TextDelta",
     "ToolBox",
@@ -29,5 +33,6 @@ __all__ = [
     "Trace",
     "TraceStore",
     "Usage",
+    "otel_span",
     "safe_eval",
 ]

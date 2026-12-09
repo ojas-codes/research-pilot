@@ -10,7 +10,16 @@ from rich.console import Console
 from rich.markdown import Markdown
 from rich.table import Table
 
-from .agent import Completed, Conversation, ResearchAgent, TextDelta, ToolCall, ToolResult, TraceStore
+from .agent import (
+    Completed,
+    Conversation,
+    DemoResearchAgent,
+    ResearchAgent,
+    TextDelta,
+    ToolCall,
+    ToolResult,
+    TraceStore,
+)
 from .config import Settings, get_settings
 from .logging_setup import setup_logging
 from .retrieval import KnowledgeBase, build_knowledge_base
@@ -22,7 +31,8 @@ console = Console()
 err = Console(stderr=True)
 
 DocsOpt = Annotated[Optional[Path], typer.Option("--docs", help="Corpus directory.")]  # noqa: UP045
-ModeOpt = Annotated[Optional[str], typer.Option("--mode", help="bm25 | dense | hybrid")]  # noqa: UP045
+ModeOpt = Annotated[Optional[str], typer.Option("--mode", help="bm25 | dense | hybrid | rerank")]  # noqa: UP045
+DemoOpt = Annotated[bool, typer.Option("--demo", help="Run offline extractive demo mode (no API key).")]
 
 
 def _kb(settings: Settings, docs: Path | None, mode: str | None) -> KnowledgeBase:
@@ -33,8 +43,11 @@ def _kb(settings: Settings, docs: Path | None, mode: str | None) -> KnowledgeBas
     return kb
 
 
-def _agent(settings: Settings, kb: KnowledgeBase) -> ResearchAgent:
-    return ResearchAgent(kb, settings, trace_store=TraceStore(settings.trace_dir))
+def _agent(settings: Settings, kb: KnowledgeBase, demo: bool = False) -> ResearchAgent | DemoResearchAgent:
+    store = TraceStore(settings.trace_dir)
+    if demo or settings.demo_mode:
+        return DemoResearchAgent(kb, settings, trace_store=store)
+    return ResearchAgent(kb, settings, trace_store=store)
 
 
 @app.callback()
@@ -64,7 +77,7 @@ def search(query: str, docs: DocsOpt = None, mode: ModeOpt = None, k: Annotated[
     console.print(table)
 
 
-def _run_turn(agent: ResearchAgent, question: str, conversation: Conversation) -> None:
+def _run_turn(agent: ResearchAgent | DemoResearchAgent, question: str, conversation: Conversation) -> None:
     buffer = ""
     for event in agent.run(question, conversation):
         if isinstance(event, TextDelta):
@@ -90,24 +103,58 @@ def _run_turn(agent: ResearchAgent, question: str, conversation: Conversation) -
 
 
 @app.command()
-def ask(question: str, docs: DocsOpt = None, mode: ModeOpt = None) -> None:
+def ask(question: str, docs: DocsOpt = None, mode: ModeOpt = None, demo: DemoOpt = False) -> None:
     """Ask one question."""
     settings = get_settings()
-    _run_turn(_agent(settings, _kb(settings, docs, mode)), question, Conversation())
+    _run_turn(_agent(settings, _kb(settings, docs, mode), demo=demo), question, Conversation())
 
 
 @app.command()
-def chat(docs: DocsOpt = None, mode: ModeOpt = None) -> None:
+def chat(docs: DocsOpt = None, mode: ModeOpt = None, demo: DemoOpt = False) -> None:
     """Multi-turn chat. Follow-up questions keep the conversation context."""
     settings = get_settings()
-    agent = _agent(settings, _kb(settings, docs, mode))
+    agent = _agent(settings, _kb(settings, docs, mode), demo=demo)
     conversation = Conversation()
-    console.print("[bold]ResearchPilot[/] · type a question, or press Enter on an empty line to quit.")
+    suffix = " [dim](demo mode)[/]" if (demo or settings.demo_mode) else ""
+    console.print(f"[bold]ResearchPilot[/]{suffix} · type a question, or press Enter on an empty line to quit.")
     while True:
         question = console.input("\n[bold green]you ›[/] ").strip()
         if not question:
             break
         _run_turn(agent, question, conversation)
+
+
+@app.command()
+def serve(
+    host: Annotated[str, typer.Option(help="Bind host.")] = "0.0.0.0",
+    port: Annotated[int, typer.Option(help="Bind port.")] = 8000,
+    docs: DocsOpt = None,
+    mode: ModeOpt = None,
+    demo: DemoOpt = False,
+) -> None:
+    """Start the FastAPI REST and SSE streaming server."""
+    try:
+        import uvicorn
+
+        from .api import create_app
+    except ImportError as exc:
+        err.print("[red]FastAPI extra not installed.[/] Run: pip install 'research-pilot[api]'")
+        raise typer.Exit(code=1) from exc
+
+    settings = get_settings()
+    updates: dict[str, object] = {}
+    if docs is not None:
+        updates["docs_dir"] = docs
+    if mode is not None:
+        updates["retrieval_mode"] = mode
+    if demo:
+        updates["demo_mode"] = True
+    if updates:
+        settings = settings.model_copy(update=updates)
+
+    api_app = create_app(settings=settings)
+    console.print(f"[bold]ResearchPilot API[/] listening on http://{host}:{port} (docs: /docs)")
+    uvicorn.run(api_app, host=host, port=port)
 
 
 @app.command()
@@ -141,20 +188,38 @@ def eval_retrieval(
     docs: DocsOpt = None,
     mode: ModeOpt = None,
     k: Annotated[int, typer.Option("-k")] = 5,
+    rerank: Annotated[bool, typer.Option(help="Include second-stage reranking in the benchmark.")] = False,
+    min_hit: Annotated[float, typer.Option(help="Fail if default mode hit@k drops below threshold.")] = 0.0,
+    min_recall: Annotated[float, typer.Option(help="Fail if default mode recall@k drops below threshold.")] = 0.0,
+    min_mrr: Annotated[float, typer.Option(help="Fail if default mode MRR drops below threshold.")] = 0.0,
     out: ReportsOpt = Path("reports"),
 ) -> None:
-    """Compare retrieval modes on the dataset (offline, no API calls). Hybrid mode evaluates all three."""
+    """Compare retrieval modes on the dataset (offline, no API calls). Hybrid mode evaluates all modes."""
     from .evaluation import evaluate_retrieval, load_dataset, write_report
 
     settings = get_settings()
+    if rerank:
+        settings = settings.model_copy(update={"rerank_enabled": True})
     kb = _kb(settings, docs, mode)
     result = evaluate_retrieval(kb, load_dataset(dataset), k=k)
     table = Table("Mode", *next(iter(result["summary"].values())).keys(), title=f"Retrieval ({result['questions']} q)")
-    for mode, m in result["summary"].items():
-        table.add_row(mode, *(f"{v:.3f}" for v in m.values()))
+    for m_name, m in result["summary"].items():
+        table.add_row(m_name, *(f"{v:.3f}" for v in m.values()))
     console.print(table)
     path = write_report("retrieval", result, out, {"dataset": str(dataset), "chunk_size": settings.chunk_size})
     console.print(f"Report written to {path}")
+
+    target_metrics = result["summary"].get(kb.default_mode, next(iter(result["summary"].values())))
+    failures = []
+    if min_hit > 0 and target_metrics[f"hit@{k}"] < min_hit:
+        failures.append(f"hit@{k}={target_metrics[f'hit@{k}']:.3f} < {min_hit:.3f}")
+    if min_recall > 0 and target_metrics[f"recall@{k}"] < min_recall:
+        failures.append(f"recall@{k}={target_metrics[f'recall@{k}']:.3f} < {min_recall:.3f}")
+    if min_mrr > 0 and target_metrics["mrr"] < min_mrr:
+        failures.append(f"mrr={target_metrics['mrr']:.3f} < {min_mrr:.3f}")
+    if failures:
+        err.print(f"[red]Retrieval regression gate failed ({kb.default_mode}):[/] " + ", ".join(failures))
+        raise typer.Exit(code=1)
 
 
 @eval_app.command("agent")
@@ -165,6 +230,7 @@ def eval_agent(
     limit: Annotated[int, typer.Option(help="Only the first N cases (0 = all).")] = 0,
     category: Annotated[Optional[str], typer.Option(help="Only this category.")] = None,  # noqa: UP045
     judge: Annotated[bool, typer.Option(help="Grade with an LLM judge (else keyword match).")] = True,
+    workers: Annotated[int, typer.Option(help="Concurrent evaluation workers.")] = 1,
     out: ReportsOpt = Path("reports"),
 ) -> None:
     """End-to-end agent evaluation (calls the Claude API)."""
@@ -177,13 +243,20 @@ def eval_agent(
         cases = [c for c in cases if c.category == category]
     if limit:
         cases = cases[:limit]
+    if not cases:
+        err.print(f"[red]No evaluation cases matched[/] (category={category!r}, limit={limit}).")
+        raise typer.Exit(code=1)
 
     def progress(r: object) -> None:
         mark = {"correct": "[green]✓[/]", "partially_correct": "[yellow]~[/]"}.get(r.grade, "[red]✗[/]")  # type: ignore[attr-defined]
         console.print(f"{mark} {r.id:<9} {r.question[:70]}  [dim]{r.tool_calls} tools, {r.latency_s:.1f}s[/]")  # type: ignore[attr-defined]
 
     result = evaluate_agent(
-        lambda: _agent(settings, kb), cases, LLMJudge(settings.judge_model) if judge else None, progress
+        lambda: ResearchAgent(kb, settings, trace_store=TraceStore(settings.trace_dir)),
+        cases,
+        LLMJudge(settings.judge_model) if judge else None,
+        progress,
+        workers=workers,
     )
     overall = result["summary"]["overall"]
     table = Table("Segment", "n", "Accuracy", "Strict", "Recall", "Citations", "Tools", "p50 s", "Cost $")

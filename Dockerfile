@@ -5,7 +5,7 @@ WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install ".[dense,ui]"
+RUN pip install ".[api,dense,ui]"
 
 COPY app ./app
 COPY data ./data

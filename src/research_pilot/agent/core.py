@@ -11,6 +11,7 @@ import logging
 import re
 import time
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -20,12 +21,21 @@ from ..config import Settings
 from ..retrieval import KnowledgeBase
 from .prompts import SYSTEM_PROMPT
 from .tools import ToolBox, ToolError, tool_schemas
-from .tracing import Trace, TraceStore, Usage
+from .tracing import Trace, TraceStore, Usage, otel_span
 
 logger = logging.getLogger(__name__)
 
-CITATION_RE = re.compile(r"\[([^\[\]\s]+#\d+)\]")
+CITATION_RE = re.compile(r"\[([^\[\]\n\r]+?\.[A-Za-z0-9]{1,8}#\d+|[^\[\]\s]+#\d+)\]")
 MAX_JSON_RETRIES = 2
+_RETRYABLE_STATUS_CODES = frozenset({408, 409, 429, 500, 502, 503, 504, 529})
+
+
+def _is_retryable_api_error(exc: anthropic.APIError) -> bool:
+    if isinstance(exc, (anthropic.APIConnectionError, anthropic.APITimeoutError, anthropic.RateLimitError)):
+        return True
+    if isinstance(exc, anthropic.APIStatusError):
+        return getattr(exc, "status_code", 0) in _RETRYABLE_STATUS_CODES
+    return False
 
 
 # ---------------------------------------------------------------- events
@@ -122,7 +132,7 @@ class ResearchAgent:
         self.kb = kb
         self.settings = settings
         self.toolbox = ToolBox(kb, default_top_k=settings.top_k)
-        self.client = client if client is not None else anthropic.Anthropic()
+        self.client = client if client is not None else anthropic.Anthropic(timeout=settings.request_timeout_s)
         self.trace_store = trace_store
 
     def _stream(self, messages: list[dict[str, Any]], final: bool) -> Any:
@@ -144,6 +154,24 @@ class ResearchAgent:
             # Step budget exhausted: the model must answer with what it has.
             params["tool_choice"] = {"type": "none"}
         return self.client.beta.messages.stream(**params)
+
+    def _execute_tool(self, block: Any) -> tuple[str, bool, list[str], float]:
+        t0 = time.perf_counter()
+        with otel_span(f"tool.{block.name}", enabled=self.settings.otel_enabled, tool_name=block.name):
+            try:
+                out = self.toolbox.run(block.name, block.input)
+                content, is_error, ids = out.content, False, out.chunk_ids
+            except ToolError as e:
+                content, is_error, ids = f"Error: {e}", True, []
+        ms = (time.perf_counter() - t0) * 1000
+        return content, is_error, ids, ms
+
+    def _execute_tools(self, tool_uses: list[Any]) -> list[tuple[str, bool, list[str], float]]:
+        if len(tool_uses) == 1 or self.settings.tool_workers <= 1:
+            return [self._execute_tool(b) for b in tool_uses]
+        workers = min(len(tool_uses), self.settings.tool_workers)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            return list(pool.map(self._execute_tool, tool_uses))
 
     def ask(self, question: str, conversation: Conversation | None = None) -> AgentResult:
         """Run to completion and return only the final result."""
@@ -167,103 +195,139 @@ class ResearchAgent:
         seen: dict[str, None] = {}
         json_retries = 0
 
-        try:
-            step = 0
-            while step < self.settings.max_steps:
-                step += 1
-                final = step == self.settings.max_steps
-                span = trace.start_span("llm", self.settings.model, step=step, forced_answer=final)
-                try:
-                    with self._stream(conv.messages, final) as stream:
-                        for ev in stream:
-                            if ev.type == "text":
-                                yield TextDelta(ev.text, step)
-                        response = stream.get_final_message()
-                except ValueError:
-                    # The SDK could not parse a streamed tool input at all; there is no
-                    # tool_use_id to answer, so re-issue the turn (bounded).
-                    trace.end_span(span, error="invalid_tool_json")
-                    json_retries += 1
-                    if json_retries > MAX_JSON_RETRIES:
-                        raise
-                    step -= 1
-                    continue
-                json_retries = 0
-                result.model_calls += 1
-                trace.usage.add(response.usage)
-                trace.end_span(
-                    span,
-                    stop_reason=response.stop_reason,
-                    served_by=getattr(response, "model", None),
-                    input_tokens=response.usage.input_tokens,
-                    output_tokens=response.usage.output_tokens,
-                    cache_read_tokens=getattr(response.usage, "cache_read_input_tokens", 0) or 0,
-                )
+        with otel_span("agent.run", enabled=self.settings.otel_enabled, trace_id=trace.trace_id):
+            try:
+                step = 0
+                while step < self.settings.max_steps:
+                    step += 1
+                    final = step == self.settings.max_steps
+                    span = trace.start_span("llm", self.settings.model, step=step, forced_answer=final)
+                    response: Any = None
+                    api_attempt = 0
+                    while True:
+                        try:
+                            with (
+                                otel_span(
+                                    "agent.llm_step",
+                                    enabled=self.settings.otel_enabled,
+                                    step=step,
+                                    model=self.settings.model,
+                                ),
+                                self._stream(conv.messages, final) as stream,
+                            ):
+                                for ev in stream:
+                                    if ev.type == "text":
+                                        yield TextDelta(ev.text, step)
+                                response = stream.get_final_message()
+                            break
+                        except ValueError:
+                            # The SDK could not parse a streamed tool input at all; there is no
+                            # tool_use_id to answer, so re-issue the turn (bounded).
+                            trace.end_span(span, error="invalid_tool_json")
+                            json_retries += 1
+                            if json_retries > MAX_JSON_RETRIES:
+                                raise
+                            step -= 1
+                            response = None
+                            break
+                        except anthropic.APIError as exc:
+                            if api_attempt < self.settings.max_retries and _is_retryable_api_error(exc):
+                                delay = self.settings.retry_base_delay_s * (2**api_attempt)
+                                api_attempt += 1
+                                logger.warning(
+                                    "Transient API error on step %d (attempt %d/%d), retrying in %.2fs: %s",
+                                    step,
+                                    api_attempt,
+                                    self.settings.max_retries,
+                                    delay,
+                                    exc,
+                                )
+                                if delay > 0:
+                                    time.sleep(delay)
+                                continue
+                            raise
 
-                if response.stop_reason == "refusal":
-                    conv.rollback(checkpoint)
-                    result.status = "refused"
-                    result.answer = "The model declined to answer this request."
-                    break
+                    if response is None:
+                        continue
 
-                tool_uses = [b for b in response.content if b.type == "tool_use"]
-                text = "".join(b.text for b in response.content if b.type == "text").strip()
-
-                if response.stop_reason == "max_tokens":
-                    if not tool_uses:
-                        conv.messages.append({"role": "assistant", "content": response.content})
-                    result.status = "truncated"
-                    result.answer = (text + "\n\n_[Truncated: the output token limit was reached.]_").strip()
-                    break
-
-                conv.messages.append({"role": "assistant", "content": response.content})
-
-                if response.stop_reason == "pause_turn":
-                    continue
-
-                if not tool_uses:
-                    # On the final step tools were disabled, so the answer was forced.
-                    result.status = "step_limit" if final and step > 1 else "completed"
-                    result.answer = text
-                    break
-
-                tool_results = []
-                for block in tool_uses:
-                    tool_input = block.input if isinstance(block.input, dict) else {}
-                    yield ToolCall(block.id, block.name, tool_input, step)
-                    tspan = trace.start_span("tool", block.name, input=tool_input)
-                    t0 = time.perf_counter()
-                    try:
-                        out = self.toolbox.run(block.name, block.input)
-                        content, is_error, ids = out.content, False, out.chunk_ids
-                    except ToolError as e:
-                        content, is_error, ids = f"Error: {e}", True, []
-                    ms = (time.perf_counter() - t0) * 1000
-                    trace.end_span(tspan, is_error=is_error, chunk_ids=ids)
-                    for cid in ids:
-                        seen.setdefault(cid, None)
-                    result.steps.append(ToolStep(block.name, tool_input, content, is_error, ms))
-                    yield ToolResult(block.id, block.name, content, is_error, ms, tuple(ids))
-                    tool_results.append(
-                        {
-                            "type": "tool_result",
-                            "tool_use_id": block.id,
-                            "content": content,
-                            "is_error": is_error,
-                        }
+                    json_retries = 0
+                    result.model_calls += 1
+                    trace.usage.add(response.usage)
+                    trace.end_span(
+                        span,
+                        stop_reason=response.stop_reason,
+                        served_by=getattr(response, "model", None),
+                        retries=api_attempt,
+                        input_tokens=response.usage.input_tokens,
+                        output_tokens=response.usage.output_tokens,
+                        cache_read_tokens=getattr(response.usage, "cache_read_input_tokens", 0) or 0,
                     )
-                # All results in one user message keeps parallel tool use working.
-                conv.messages.append({"role": "user", "content": tool_results})
-        except anthropic.APIError as e:
-            conv.rollback(checkpoint)
-            result.status = "error"
-            result.answer = f"Claude API error: {e}"
-            logger.error("API error for trace %s: %s", trace.trace_id, e)
-            trace.finish(result.answer, result.status)
-            self._finalize(result, trace, seen)
-            raise
-        else:
-            self._finalize(result, trace, seen)
+
+                    if response.stop_reason == "refusal":
+                        conv.rollback(checkpoint)
+                        result.status = "refused"
+                        result.answer = "The model declined to answer this request."
+                        break
+
+                    tool_uses = [b for b in response.content if b.type == "tool_use"]
+                    text = "".join(b.text for b in response.content if b.type == "text").strip()
+
+                    if response.stop_reason == "max_tokens":
+                        if not tool_uses:
+                            conv.messages.append({"role": "assistant", "content": response.content})
+                        result.status = "truncated"
+                        result.answer = (text + "\n\n_[Truncated: the output token limit was reached.]_").strip()
+                        break
+
+                    conv.messages.append({"role": "assistant", "content": response.content})
+
+                    if response.stop_reason == "pause_turn":
+                        continue
+
+                    if not tool_uses:
+                        # On the final step tools were disabled, so the answer was forced.
+                        result.status = "step_limit" if final and step > 1 else "completed"
+                        result.answer = text
+                        break
+
+                    tool_inputs: list[dict[str, Any]] = []
+                    tool_spans = []
+                    for block in tool_uses:
+                        tool_input = block.input if isinstance(block.input, dict) else {}
+                        tool_inputs.append(tool_input)
+                        yield ToolCall(block.id, block.name, tool_input, step)
+                        tool_spans.append(trace.start_span("tool", block.name, input=tool_input))
+
+                    outcomes = self._execute_tools(tool_uses)
+                    tool_results = []
+                    for block, tool_input, tspan, (content, is_error, ids, ms) in zip(
+                        tool_uses, tool_inputs, tool_spans, outcomes, strict=True
+                    ):
+                        trace.end_span(tspan, is_error=is_error, chunk_ids=ids)
+                        for cid in ids:
+                            seen.setdefault(cid, None)
+                        result.steps.append(ToolStep(block.name, tool_input, content, is_error, ms))
+                        yield ToolResult(block.id, block.name, content, is_error, ms, tuple(ids))
+                        tool_results.append(
+                            {
+                                "type": "tool_result",
+                                "tool_use_id": block.id,
+                                "content": content,
+                                "is_error": is_error,
+                            }
+                        )
+                    # All results in one user message keeps parallel tool use working.
+                    conv.messages.append({"role": "user", "content": tool_results})
+            except anthropic.APIError as e:
+                conv.rollback(checkpoint)
+                result.status = "error"
+                result.answer = f"Claude API error: {e}"
+                logger.error("API error for trace %s: %s", trace.trace_id, e)
+                trace.finish(result.answer, result.status)
+                self._finalize(result, trace, seen)
+                raise
+            else:
+                self._finalize(result, trace, seen)
         yield Completed(result)
 
     def _finalize(self, result: AgentResult, trace: Trace, seen: dict[str, None]) -> None:

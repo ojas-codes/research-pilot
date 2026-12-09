@@ -6,6 +6,7 @@ import json
 import logging
 from collections import defaultdict
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -40,10 +41,14 @@ def evaluate_retrieval(
     answerable = [c for c in cases if c.answerable]
     summary: dict[str, dict[str, float]] = {}
     per_case: dict[str, dict[str, Any]] = defaultdict(dict)
+    empty_metrics = {f"hit@{k}": 0.0, f"recall@{k}": 0.0, "mrr": 0.0, f"ndcg@{k}": 0.0}
     for mode in modes:
+        if not answerable:
+            summary[mode] = dict(empty_metrics)
+            continue
         rows = []
         for c in answerable:
-            hits = kb.search(c.question, k=20, mode=mode)
+            hits = kb.search(c.question, k=max(20, k), mode=mode)
             docs = ranked_docs([h.chunk.doc_id for h in hits])
             rel = set(c.expected_docs)
             row = {
@@ -87,9 +92,9 @@ def evaluate_agent(
     cases: list[EvalCase],
     judge: LLMJudge | None,
     progress: Callable[[CaseResult], None] | None = None,
+    workers: int = 1,
 ) -> dict[str, Any]:
-    results: list[CaseResult] = []
-    for case in cases:
+    def _run_case(case: EvalCase) -> CaseResult:
         agent = make_agent()
         res = agent.ask(case.question)
         if judge is not None:
@@ -99,7 +104,7 @@ def evaluate_agent(
             ok = contains_all(res.answer, case.must_include) if case.answerable else False
             grade, score, reasoning = ("correct" if ok else "incorrect"), float(ok), "keyword match only"
         seen_docs = {cid.split("#")[0] for cid in res.retrieved_chunk_ids}
-        cr = CaseResult(
+        return CaseResult(
             id=case.id,
             category=case.category,
             question=case.question,
@@ -118,9 +123,20 @@ def evaluate_agent(
             cost_usd=res.cost_usd,
             tools_used=[s.name for s in res.steps],
         )
-        results.append(cr)
-        if progress:
-            progress(cr)
+
+    results: list[CaseResult] = []
+    if workers > 1 and len(cases) > 1:
+        with ThreadPoolExecutor(max_workers=min(workers, len(cases))) as pool:
+            for cr in pool.map(_run_case, cases):
+                results.append(cr)
+                if progress:
+                    progress(cr)
+    else:
+        for case in cases:
+            cr = _run_case(case)
+            results.append(cr)
+            if progress:
+                progress(cr)
     return {"summary": summarize(results), "cases": [asdict(r) for r in results]}
 
 
@@ -182,7 +198,7 @@ def write_report(name: str, payload: dict[str, Any], out_dir: Path, metadata: di
                     f"_Judge: {c['judge_reasoning']}_",
                     "",
                 ]
-    else:  # retrieval report
+    elif summary:  # retrieval report
         cols = list(next(iter(summary.values())))
         lines += ["| mode | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
         lines += [f"| {mode} | " + " | ".join(_fmt(m[c]) for c in cols) + " |" for mode, m in summary.items()]
