@@ -118,10 +118,21 @@ html, body, [class*="css"], .stApp {
   height: 0;
 }
 
+header[data-testid="stHeader"] {
+  background: transparent;
+  backdrop-filter: none;
+}
+
 .block-container {
-  padding-top: 1.75rem;
+  padding-top: 2.6rem;
   padding-bottom: 3rem;
   max-width: 1200px;
+}
+
+[data-testid="stSliderThumbValue"],
+[data-testid="stTickBarMin"],
+[data-testid="stTickBarMax"] {
+  white-space: nowrap;
 }
 
 h1, h2, h3, h4 {
@@ -610,10 +621,21 @@ p, li {
   font-family: var(--rp-font);
   font-weight: 500;
   text-align: left;
-  padding: 0.75rem 1rem;
+  height: auto;
+  min-block-size: 3rem;
+  white-space: normal;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0.8rem 1rem;
   box-shadow: var(--rp-shadow-xs);
   transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.2s ease,
     transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stButton > button p {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.45;
 }
 
 .stButton > button:hover {
@@ -749,10 +771,13 @@ def render_sources(kb: KnowledgeBase, citations: list[str]) -> None:
 
 def render_meta(r: AgentResult) -> None:
     cost = f"${r.cost_usd:.4f}" if r.cost_usd is not None else "n/a"
+    n_tools = len(r.steps)
+    tool_lbl = "tool" if n_tools == 1 else "tools"
+    call_lbl = "LLM call" if r.model_calls == 1 else "LLM calls"
     parts = [
         f"status: {r.status.replace('_', ' ')}",
-        f"{len(r.steps)} tools",
-        f"{r.model_calls} LLM calls",
+        f"{n_tools} {tool_lbl}",
+        f"{r.model_calls} {call_lbl}",
         f"{r.usage.total_tokens:,} tok",
         cost,
         f"{r.latency_s:.1f}s",
@@ -781,7 +806,9 @@ def render_turn(kb: KnowledgeBase, question: str, r: AgentResult) -> None:
             with st.expander(f"Verified Sources ({len(r.citations)})", expanded=False):
                 render_sources(kb, r.citations)
         if r.steps:
-            with st.expander(f"Execution Trace ({len(r.steps)} steps)", expanded=False):
+            n_steps = len(r.steps)
+            step_lbl = "step" if n_steps == 1 else "steps"
+            with st.expander(f"Execution Trace ({n_steps} {step_lbl})", expanded=False):
                 for s in r.steps:
                     detail = "error" if s.is_error else f"{s.duration_ms:.0f} ms"
                     st.markdown(step_line(s.name, s.input, not s.is_error, detail), unsafe_allow_html=True)
@@ -859,7 +886,12 @@ def sidebar(settings: Settings) -> tuple[KnowledgeBase, Settings]:
             value=demo_default,
             help="Runs real retrieval + calculator tools with extractive citations and zero API calls.",
         )
-        effort = st.select_slider("Reasoning effort", ["low", "medium", "high", "xhigh", "max"], value=settings.effort)
+        effort_options = ["low", "medium", "high", "xhigh", "max"]
+        effort = st.selectbox(
+            "Reasoning effort",
+            effort_options,
+            index=effort_options.index(settings.effort) if settings.effort in effort_options else 1,
+        )
         max_steps = st.slider("Max model calls", 2, 15, settings.max_steps)
         if st.button("New conversation", width="stretch"):
             st.session_state.conversation = Conversation()
@@ -1068,16 +1100,16 @@ def evaluation_tab() -> None:
             best_ndcg = df["ndcg@5"].max() if "ndcg@5" in df.columns else 0.0
             cols = st.columns(4)
             cols[0].markdown(stat("Questions", str(data.get("questions", "-"))), unsafe_allow_html=True)
-            cols[1].markdown(stat("Best Recall@5", f"{best_recall:.3f}", delay_idx=1), unsafe_allow_html=True)
+            cols[1].markdown(stat("Recall@5", f"{best_recall:.3f}", delay_idx=1), unsafe_allow_html=True)
             cols[2].markdown(stat("Best MRR", f"{best_mrr:.3f}", delay_idx=2), unsafe_allow_html=True)
-            cols[3].markdown(stat("Best nDCG@5", f"{best_ndcg:.3f}", delay_idx=3), unsafe_allow_html=True)
+            cols[3].markdown(stat("Best nDCG", f"{best_ndcg:.3f}", delay_idx=3), unsafe_allow_html=True)
             st.markdown("<div style='height:0.75rem'></div>", unsafe_allow_html=True)
 
         st.dataframe(df, width="stretch")
         if "overall" in s and "accuracy" in df.columns:
-            st.bar_chart(df[["accuracy", "strict_accuracy"]], color=["#4338ca", "#0f766e"])
+            st.bar_chart(df[["accuracy", "strict_accuracy"]], stack=False, color=["#4338ca", "#0f766e"])
         elif "overall" not in s and len(df) > 1:
-            st.bar_chart(df, color=["#4338ca", "#0f766e", "#6366f1", "#14b8a6"][: len(df.columns)])
+            st.bar_chart(df, stack=False, color=["#4338ca", "#0f766e", "#6366f1", "#14b8a6"][: len(df.columns)])
     if not shown:
         st.info("No reports yet. Run `rp eval retrieval --rerank` (offline) or `rp eval agent`.")
     else:
