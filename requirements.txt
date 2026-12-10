@@ -1,0 +1,2 @@
+# Used by Streamlit Community Cloud to install ResearchPilot with ONNX dense retrieval and Web UI
+-e .[dense,ui]

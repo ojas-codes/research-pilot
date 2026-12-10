@@ -54,7 +54,7 @@ def test_read_chunk_with_neighbors_and_list_documents(kb):
     cid = kb.chunks[1].chunk_id
     assert cid in box.run("read_chunk", {"chunk_id": cid, "include_neighbors": True}).chunk_ids
     docs = json.loads(box.run("list_documents", {}).content)
-    assert len(docs) == 12 and {"doc_id", "title"} <= docs[0].keys()
+    assert len(docs) == 24 and {"doc_id", "title"} <= docs[0].keys()
 
 
 def test_calculator_formats_output(kb):

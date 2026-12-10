@@ -1048,9 +1048,9 @@ def traces_tab(settings: Settings) -> None:
         ]
     )
     c = st.columns(4)
-    c[0].markdown(stat("Total Runs", str(len(df))), unsafe_allow_html=True)
+    c[0].markdown(stat("Total Queries", str(len(df))), unsafe_allow_html=True)
     c[1].markdown(stat("Median Latency", f"{df['latency s'].median():.2f}s", delay_idx=1), unsafe_allow_html=True)
-    c[2].markdown(stat("Avg Tool Calls", f"{df['tool calls'].mean():.1f}", delay_idx=2), unsafe_allow_html=True)
+    c[2].markdown(stat("p95 Latency", f"{df['latency s'].quantile(0.95):.2f}s", delay_idx=2), unsafe_allow_html=True)
     c[3].markdown(stat("Total Cost", f"${df['cost $'].sum():.4f}", delay_idx=3), unsafe_allow_html=True)
     st.markdown("<div style='height:0.75rem'></div>", unsafe_allow_html=True)
     st.dataframe(
@@ -1109,7 +1109,9 @@ def evaluation_tab() -> None:
         if "overall" in s and "accuracy" in df.columns:
             st.bar_chart(df[["accuracy", "strict_accuracy"]], stack=False, color=["#4338ca", "#0f766e"])
         elif "overall" not in s and len(df) > 1:
-            st.bar_chart(df, stack=False, color=["#4338ca", "#0f766e", "#6366f1", "#14b8a6"][: len(df.columns)])
+            metric_cols = [c for c in df.columns if not c.endswith("_ms")]
+            palette = ["#4338ca", "#0f766e", "#6366f1", "#14b8a6"][: len(metric_cols)]
+            st.bar_chart(df[metric_cols], stack=False, color=palette)
     if not shown:
         st.info("No reports yet. Run `rp eval retrieval --rerank` (offline) or `rp eval agent`.")
     else:

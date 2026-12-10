@@ -26,7 +26,7 @@ def test_health_and_ready_with_request_id(demo_client):
     body = r.json()
     assert body["status"] == "ok"
     assert body["mode"] == "demo"
-    assert body["documents"] == 12
+    assert body["documents"] == 24
     assert "hybrid" in body["retrieval_modes"]
     assert demo_client.get("/ready").status_code == 200
 
@@ -36,7 +36,7 @@ def test_documents_and_chunks_endpoints(demo_client, kb):
 
     docs = demo_client.get("/v1/documents")
     assert docs.status_code == 200
-    assert len(docs.json()) == 12
+    assert len(docs.json()) == 24
 
     cid = kb.chunks[1].chunk_id
     single = demo_client.get("/v1/chunks", params={"chunk_id": cid})

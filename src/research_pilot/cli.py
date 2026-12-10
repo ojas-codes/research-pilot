@@ -204,9 +204,12 @@ def eval_retrieval(
     result = evaluate_retrieval(kb, load_dataset(dataset), k=k)
     table = Table("Mode", *next(iter(result["summary"].values())).keys(), title=f"Retrieval ({result['questions']} q)")
     for m_name, m in result["summary"].items():
-        table.add_row(m_name, *(f"{v:.3f}" for v in m.values()))
+        table.add_row(
+            m_name,
+            *(f"{v:.1f}" if k_name.endswith("_ms") else f"{v:.3f}" for k_name, v in m.items()),
+        )
     console.print(table)
-    path = write_report("retrieval", result, out, {"dataset": str(dataset), "chunk_size": settings.chunk_size})
+    path = write_report("retrieval", result, out, {"dataset": dataset.as_posix(), "chunk_size": settings.chunk_size})
     console.print(f"Report written to {path}")
 
     target_metrics = result["summary"].get(kb.default_mode, next(iter(result["summary"].values())))

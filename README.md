@@ -25,7 +25,7 @@ and tracing pipeline with zero API key.
 | **API & Interfaces** | **FastAPI** backend (`/health`, `/ready`, `/v1/documents`, `/v1/chunks`, `/v1/search`, `/v1/ask`, `/v1/ask/stream` SSE, `/v1/sessions`, `/v1/traces`) with `X-Request-ID` middleware and thread-safe LRU sessions, **Streamlit UI**, and **Typer CLI** (`rp`) |
 | **Security & Grounding** | Post-hoc citation verification against retrieved chunks, untrusted-passage prompt-injection boundary with XML attribute escaping, DoS-hardened AST calculator, per-session upload isolation, and Bandit (`ruff S`) security checks |
 | **Observability** | Per-run JSONL traces (spans, latency, token usage, prompt-cache reads, USD cost, corrupted-line resilience) plus optional **OpenTelemetry** span export (`RP_OTEL_ENABLED=true`) |
-| **Evaluation** | 30-question benchmark across 5 categories (`factual`, `multi_hop`, `numerical`, `temporal`, `unanswerable`), retrieval ablation (BM25 / Dense / Hybrid / Rerank) with **CI regression gates**, and concurrent LLM-as-judge grading |
+| **Evaluation** | **120-question benchmark** across 24 enterprise docs & 5 categories (`factual`, `multi_hop`, `numerical`, `temporal`, `unanswerable`), retrieval & `p50`/`p95` latency ablation (BM25 / Dense / Hybrid / Rerank) with **CI regression gates**, and concurrent LLM-as-judge grading |
 | **Engineering** | `src` layout, Pydantic v2 settings, 82 offline tests (91% coverage including API & CLI), `ruff` + Bandit security rules, strict `mypy`, GitHub Actions CI + Docker build verification, `docker-compose.yml` |
 
 ## Architecture
@@ -66,7 +66,7 @@ Each question runs this loop:
 4. If the step budget runs out, the final turn disables tools (`tool_choice: none`) so the user still gets a grounded answer.
 5. Cited `chunk_id`s are verified against retrieved passages, and the full span trace is written to JSONL (and optionally OpenTelemetry).
 
-Design trade-offs and security boundaries are documented in [docs/DESIGN.md](docs/DESIGN.md) and [SECURITY.md](SECURITY.md).
+Design trade-offs, real bugs caught, and empirical lessons learned are documented in [docs/ENGINEERING_WRITEUP.md](docs/ENGINEERING_WRITEUP.md), [docs/DESIGN.md](docs/DESIGN.md), and [SECURITY.md](SECURITY.md).
 
 ## Quick start
 
@@ -126,6 +126,15 @@ rp chat                                          # multi-turn interactive chat
 rp traces                                        # recent runs: tokens, cost, latency
 ```
 
+### Deploy Free Live Demo (Streamlit Community Cloud — 2 minutes)
+
+Because Offline Demo Mode runs with zero API key and `requirements.txt` + `.python-version` are preconfigured, you can deploy a public live demo straight from GitHub:
+
+1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+2. Click **Create app → Deploy a public app from GitHub** and select `ojas-codes/research-pilot`, branch `main`, main file `app/streamlit_app.py`.
+3. Click **Deploy** (leave secrets empty for zero-cost Offline Demo Mode, or add `ANTHROPIC_API_KEY` under *Secrets* for live Claude).
+4. Optional FastAPI backend: connect the repo on [Render](https://render.com) using the included [render.yaml](render.yaml) blueprint.
+
 ### Docker & Docker Compose
 
 Run both the **FastAPI backend** (`:8000`) and **Streamlit UI** (`:8501`) with shared embedding cache and trace volumes:
@@ -145,19 +154,21 @@ To use your own documents, set `RP_DOCS_DIR` (or pass `--docs`), or upload `.md`
 
 ## The sample corpus
 
-`data/corpus` holds 12 documents (11 Markdown files and 1 PDF) for **Nimbus Robotics**, a fictional
-company: product sheets, price lists, an SLA, firmware release notes, an API reference, incident
-reports, and policies. Because the facts are invented, the model cannot rely on parametric memory.
+`data/corpus` holds **24 interconnected enterprise documents** (23 Markdown files and 1 PDF) for
+**Nimbus Robotics**, a fictional company: product sheets (`Courier C2`, `C3`, `C3 Pro`, `Sweep S1`,
+`FastDock D2`), 2025/2026 price lists, RaaS leasing terms, reseller margins, shipping/RMA, SLAs,
+firmware notes, Fleet API docs & changelogs, maintenance & Wi-Fi guides, HIPAA/GDPR & travel policies,
+and 4 incident postmortems. Because all facts are invented, the model cannot rely on prior knowledge.
 The corpus includes deliberate evaluation traps:
 
-- **Conflicting sources**: the 2025 price list and 2026 price update disagree. The agent should prefer the newer source and note the change.
-- **Multi-hop facts**: the Lakeside SLA credit requires combining the incident report (99.1% availability, 11 robots), the SLA (10% credit tier), and the 2025 price list (\$390/month) → `11 * 390 * 0.10 = $429`.
-- **Unanswerable questions**: no drone product, rupee price, or CEO name appears in the corpus.
+- **Conflicting & versioned sources**: 2025 vs. 2026 pricing, retired API v1 vs. v2.4, and `Courier C3` vs. `C3 Pro` distractors.
+- **Multi-hop facts**: e.g. Lakeside's SLA credit combines the incident report (99.1% availability, 11 robots), the SLA (10% tier), and the 2025 price list (\$390/mo) → `11 * 390 * 0.10 = $429`.
+- **Natural-language paraphrases & unanswerables**: paraphrased queries without shared keywords plus 12 unanswerable corporate/product traps.
 
-## Evaluation & Benchmarks
+## Evaluation, Latency & Cost Benchmarks
 
 ```bash
-# Offline retrieval benchmark across BM25, Dense, Hybrid (RRF), and Cross-Encoder Rerank + CI gates
+# Offline 120-question retrieval & p50/p95 latency ablation across all 4 modes + CI regression gates
 rp eval retrieval --mode hybrid --rerank --min-hit 0.95 --min-recall 0.90 --min-mrr 0.85
 
 # End-to-end agent evaluation with LLM-as-judge (concurrent workers)
@@ -165,16 +176,24 @@ rp eval agent --workers 4
 rp eval agent --category multi_hop --limit 5
 ```
 
-**Retrieval ablation** (27 answerable questions, document-level relevance, k = 5; full output in [reports/retrieval.md](reports/retrieval.md)):
+**Retrieval & latency ablation** (**120-question benchmark**: 108 answerable + 12 unanswerable over 24 docs, k = 5; full report in [reports/retrieval.md](reports/retrieval.md)):
 
-| Mode | hit@5 | recall@5 | MRR | nDCG@5 | Notes |
-|---|---:|---:|---:|---:|---|
-| BM25 (custom tokenizer) | 1.000 | 0.969 | **0.938** | **0.925** | Strongest MRR on exact technical IDs (`B-2207`, `4.2.0`, `NIM-2`) |
-| Dense (`bge-small-en-v1.5`) | 0.963 | 0.963 | 0.827 | 0.850 | Handles paraphrases, softer on exact product/lot codes |
-| **Hybrid (RRF, k=60)** | **1.000** | **1.000** | 0.883 | 0.903 | Perfect recall@5 — combines lexical precision with semantic coverage |
-| Hybrid + Cross-Encoder Rerank (`ms-marco-MiniLM-L-6-v2`) | 0.963 | 0.951 | 0.914 | 0.906 | Boosts hybrid MRR (+0.031) and nDCG@5 by sharpening top-1 ranking |
+| Mode | hit@5 | recall@5 | MRR | nDCG@5 | p50 | p95 | Takeaway |
+|---|---:|---:|---:|---:|---:|---:|---|
+| BM25 (custom tokenizer) | 0.991 | 0.978 | 0.913 | 0.913 | **0.3 ms** | **0.7 ms** | Fastest; strong on exact codes (`B-2207`, `802.11r`) |
+| Dense (`bge-small-en-v1.5`) | 0.991 | 0.974 | 0.878 | 0.889 | 14.9 ms | 21.4 ms | Catches semantic paraphrases without exact terms |
+| **Hybrid (RRF, k=60)** | **1.000** | **0.986** | 0.930 | **0.928** | 16.7 ms | 32.9 ms | **Best overall default** — beats both single retrievers at <33 ms p95 |
+| Cross-Encoder Rerank (`MiniLM-L-6-v2`) | 0.991 | 0.969 | **0.940** | 0.927 | 624.7 ms | 1,073.5 ms | Highest top-1 MRR (+0.010), at ~37× CPU latency cost |
 
-**Key empirical takeaway:** Hybrid RRF eliminates single-retriever blind spots (1.000 recall@5), making it the optimal default for an agent that synthesizes multi-document answers, while cross-encoder reranking sharpens top-1 precision (+0.031 MRR over hybrid) when single-passage precision matters most.
+**End-to-end speed & cost profile:**
+
+- **Offline Demo Mode** (measured across all 120 questions with Hybrid retrieval + AST calculator + citation check): **`13.2 ms p50`**, **`19.8 ms p95`**, **`$0.00 / query`**.
+- **Live Claude API** (typical 2-step RAG turn: ~6.2k input + 320 output tokens; ephemeral prefix caching saves **53–56%** per query):
+  - `claude-haiku-5-5`: **`$0.00037 / query`** (~₹0.03) cached vs. `$0.00078` uncached (**53% savings**)
+  - `claude-sonnet-5-5`: **`$0.00686 / query`** (~₹0.58) cached vs. `$0.01560` uncached (**56% savings**)
+  - `claude-opus-5-5`: **`$0.01372 / query`** (~₹1.15) cached vs. `$0.03120` uncached (**56% savings**)
+
+Read the full architecture & failure analysis in [docs/ENGINEERING_WRITEUP.md](docs/ENGINEERING_WRITEUP.md).
 
 ## Configuration
 
@@ -206,8 +225,8 @@ src/research_pilot/
 ├── evaluation/            dataset schema, IR metrics, LLM judge, concurrent runner, reports
 └── cli.py                 Typer CLI (`rp`)
 app/streamlit_app.py       web UI: assistant, retrieval lab, traces, evaluation charts
-eval/datasets/             30-case benchmark dataset with expert reference answers
-data/corpus/               sample knowledge base (Nimbus Robotics)
+eval/datasets/             120-case benchmark dataset with expert reference answers
+data/corpus/               sample knowledge base (24 Nimbus Robotics enterprise docs)
 reports/                   generated retrieval benchmark reports (Markdown + JSON)
 tests/unit/                82 offline tests (91% coverage); scripted Claude fake + FastAPI TestClient
 ```

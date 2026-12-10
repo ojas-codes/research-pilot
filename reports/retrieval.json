@@ -1,86 +1,98 @@
 {
   "metadata": {
-    "generated_at": "2026-12-09T20:23:23+00:00",
-    "dataset": "eval\\datasets\\nimbus_qa.jsonl",
+    "generated_at": "2026-12-10T11:37:22+00:00",
+    "dataset": "eval/datasets/nimbus_qa.jsonl",
     "chunk_size": 160
   },
   "k": 5,
-  "questions": 27,
+  "questions": 108,
   "summary": {
     "bm25": {
-      "hit@5": 1.0,
-      "recall@5": 0.9691358024691359,
-      "mrr": 0.9382716049382716,
-      "ndcg@5": 0.9251781079701248
+      "hit@5": 0.9907407407407407,
+      "recall@5": 0.9783950617283951,
+      "mrr": 0.9128086419753086,
+      "ndcg@5": 0.9128767913525686,
+      "p50_ms": 0.35,
+      "p95_ms": 0.71
     },
     "dense": {
-      "hit@5": 0.9629629629629629,
-      "recall@5": 0.9629629629629629,
-      "mrr": 0.8271604938271605,
-      "ndcg@5": 0.8495942234099395
+      "hit@5": 0.9907407407407407,
+      "recall@5": 0.9737654320987654,
+      "mrr": 0.8778659611992944,
+      "ndcg@5": 0.8885012363867104,
+      "p50_ms": 14.89,
+      "p95_ms": 21.38
     },
     "hybrid": {
       "hit@5": 1.0,
-      "recall@5": 1.0,
-      "mrr": 0.882716049382716,
-      "ndcg@5": 0.9030447773603738
+      "recall@5": 0.9861111111111112,
+      "mrr": 0.929783950617284,
+      "ndcg@5": 0.9281674292252193,
+      "p50_ms": 16.71,
+      "p95_ms": 32.87
     },
     "rerank": {
-      "hit@5": 0.9629629629629629,
-      "recall@5": 0.9506172839506173,
-      "mrr": 0.9135802469135802,
-      "ndcg@5": 0.9057439260070085
+      "hit@5": 0.9907407407407407,
+      "recall@5": 0.9691358024691359,
+      "mrr": 0.9403659611992945,
+      "ndcg@5": 0.9265650349597919,
+      "p50_ms": 624.67,
+      "p95_ms": 1073.46
     }
   },
   "per_case": {
     "fact-01": {
       "bm25": {
         "top_docs": [
+          "products/dock_d2.md",
           "products/courier_c3.md",
+          "products/courier_c3_pro.md",
           "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c2.md",
-          "commercial/pricing_2025.md"
+          "engineering/hardware_maintenance.md"
         ],
+        "latency_ms": 0.8,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 1.0,
-        "ndcg@5": 1.0
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
       },
       "dense": {
         "top_docs": [
+          "products/dock_d2.md",
           "products/courier_c3.md",
-          "commercial/price_update_2026.md",
-          "products/courier_c2.md",
-          "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/price_update_2026.md"
         ],
+        "latency_ms": 17.06,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 1.0,
-        "ndcg@5": 1.0
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
       },
       "hybrid": {
         "top_docs": [
+          "products/dock_d2.md",
           "products/courier_c3.md",
+          "products/courier_c3_pro.md",
           "engineering/firmware_release_notes.md",
-          "products/courier_c2.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "commercial/pricing_2025.md"
+          "commercial/shipping_and_returns.md"
         ],
+        "latency_ms": 14.23,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 1.0,
-        "ndcg@5": 1.0
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
       },
       "rerank": {
         "top_docs": [
           "products/courier_c3.md",
-          "products/courier_c2.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "incidents/IR-2025-07_lakeside.md",
-          "commercial/price_update_2026.md"
+          "products/dock_d2.md",
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "products/courier_c2.md"
         ],
+        "latency_ms": 1194.09,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -91,11 +103,12 @@
       "bm25": {
         "top_docs": [
           "products/courier_c2.md",
-          "products/courier_c3.md",
           "commercial/pricing_2025.md",
-          "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md"
         ],
+        "latency_ms": 0.28,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -107,8 +120,9 @@
           "products/courier_c3.md",
           "engineering/firmware_release_notes.md",
           "commercial/pricing_2025.md",
-          "commercial/price_update_2026.md"
+          "products/courier_c3_pro.md"
         ],
+        "latency_ms": 11.88,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -117,11 +131,12 @@
       "hybrid": {
         "top_docs": [
           "products/courier_c2.md",
-          "products/courier_c3.md",
           "commercial/pricing_2025.md",
+          "products/courier_c3.md",
           "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "products/courier_c3_pro.md"
         ],
+        "latency_ms": 10.31,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -131,10 +146,11 @@
         "top_docs": [
           "products/courier_c2.md",
           "products/courier_c3.md",
+          "products/courier_c3_pro.md",
           "commercial/pricing_2025.md",
-          "engineering/firmware_release_notes.md",
-          "commercial/price_update_2026.md"
+          "engineering/firmware_release_notes.md"
         ],
+        "latency_ms": 1009.73,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -145,11 +161,12 @@
       "bm25": {
         "top_docs": [
           "engineering/fleet_api.md",
-          "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "commercial/support_sla.md"
+          "commercial/leasing_and_raas.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/travel_and_expenses.md"
         ],
+        "latency_ms": 0.33,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -158,11 +175,12 @@
       "dense": {
         "top_docs": [
           "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
           "commercial/support_sla.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "engineering/firmware_release_notes.md",
-          "policies/security_compliance.md"
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 10.72,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -171,11 +189,12 @@
       "hybrid": {
         "top_docs": [
           "engineering/fleet_api.md",
-          "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "commercial/support_sla.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "incidents/IR-2026-02_api_latency.md",
+          "commercial/leasing_and_raas.md",
+          "engineering/fleet_api_changelog.md",
+          "engineering/firmware_release_notes.md"
         ],
+        "latency_ms": 13.13,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -184,11 +203,12 @@
       "rerank": {
         "top_docs": [
           "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
           "commercial/support_sla.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "incidents/IR-2025-07_lakeside.md"
         ],
+        "latency_ms": 584.66,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -199,11 +219,12 @@
       "bm25": {
         "top_docs": [
           "policies/security_compliance.md",
+          "policies/data_privacy_hipaa.md",
+          "engineering/fleet_api_changelog.md",
           "engineering/firmware_release_notes.md",
-          "products/courier_c2.md",
-          "products/courier_c3.md",
-          "commercial/support_sla.md"
+          "products/courier_c2.md"
         ],
+        "latency_ms": 0.16,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -212,11 +233,12 @@
       "dense": {
         "top_docs": [
           "policies/security_compliance.md",
-          "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "engineering/fleet_api.md",
-          "products/courier_c2.md"
+          "commercial/shipping_and_returns.md",
+          "policies/travel_and_expenses.md",
+          "engineering/fleet_api_changelog.md",
+          "engineering/firmware_release_notes.md"
         ],
+        "latency_ms": 9.81,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -225,11 +247,12 @@
       "hybrid": {
         "top_docs": [
           "policies/security_compliance.md",
+          "engineering/fleet_api_changelog.md",
+          "commercial/shipping_and_returns.md",
           "engineering/firmware_release_notes.md",
-          "engineering/fleet_api.md",
-          "commercial/support_sla.md",
-          "incidents/IR-2025-07_lakeside.md"
+          "engineering/fleet_api.md"
         ],
+        "latency_ms": 9.38,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -238,11 +261,12 @@
       "rerank": {
         "top_docs": [
           "policies/security_compliance.md",
+          "engineering/fleet_api_changelog.md",
+          "commercial/shipping_and_returns.md",
           "engineering/fleet_api.md",
-          "commercial/support_sla.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "engineering/firmware_release_notes.md"
+          "commercial/support_sla.md"
         ],
+        "latency_ms": 503.24,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -258,6 +282,7 @@
           "commercial/support_sla.md",
           "products/courier_c2.md"
         ],
+        "latency_ms": 0.16,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -271,6 +296,7 @@
           "engineering/fleet_api.md",
           "policies/security_compliance.md"
         ],
+        "latency_ms": 10.02,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -282,8 +308,9 @@
           "incidents/IR-2025-07_lakeside.md",
           "products/courier_c2.md",
           "policies/security_compliance.md",
-          "commercial/support_sla.md"
+          "incidents/IR-2024-09_mercy_wifi.md"
         ],
+        "latency_ms": 10.89,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -295,8 +322,9 @@
           "products/courier_c2.md",
           "incidents/IR-2025-07_lakeside.md",
           "policies/security_compliance.md",
-          "engineering/fleet_api.md"
+          "incidents/IR-2024-09_mercy_wifi.md"
         ],
+        "latency_ms": 623.19,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -309,9 +337,10 @@
           "products/courier_c3.md",
           "engineering/firmware_release_notes.md",
           "incidents/IR-2025-07_lakeside.md",
-          "products/courier_c2.md",
-          "commercial/pricing_2025.md"
+          "engineering/network_requirements.md",
+          "products/courier_c2.md"
         ],
+        "latency_ms": 0.26,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -320,11 +349,12 @@
       "dense": {
         "top_docs": [
           "products/courier_c3.md",
+          "products/courier_c3_pro.md",
           "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "products/courier_c2.md",
-          "commercial/pricing_2025.md"
+          "commercial/shipping_and_returns.md",
+          "engineering/network_requirements.md"
         ],
+        "latency_ms": 8.9,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -334,10 +364,11 @@
         "top_docs": [
           "products/courier_c3.md",
           "engineering/firmware_release_notes.md",
+          "products/courier_c3_pro.md",
           "incidents/IR-2025-07_lakeside.md",
-          "products/courier_c2.md",
-          "commercial/pricing_2025.md"
+          "engineering/network_requirements.md"
         ],
+        "latency_ms": 12.24,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -346,11 +377,12 @@
       "rerank": {
         "top_docs": [
           "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "engineering/network_requirements.md",
           "products/courier_c2.md",
-          "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "commercial/pricing_2025.md"
+          "engineering/firmware_release_notes.md"
         ],
+        "latency_ms": 550.57,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -362,10 +394,11 @@
         "top_docs": [
           "policies/employee_handbook.md",
           "policies/security_compliance.md",
+          "incidents/IR-2026-02_api_latency.md",
           "incidents/IR-2025-07_lakeside.md",
-          "products/sweep_s1.md",
-          "engineering/firmware_release_notes.md"
+          "engineering/hardware_maintenance.md"
         ],
+        "latency_ms": 0.31,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -375,10 +408,11 @@
         "top_docs": [
           "policies/employee_handbook.md",
           "commercial/support_sla.md",
-          "policies/security_compliance.md",
-          "engineering/fleet_api.md",
-          "engineering/firmware_release_notes.md"
+          "incidents/IR-2026-02_api_latency.md",
+          "policies/travel_and_expenses.md",
+          "policies/security_compliance.md"
         ],
+        "latency_ms": 11.3,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -387,11 +421,12 @@
       "hybrid": {
         "top_docs": [
           "policies/employee_handbook.md",
+          "incidents/IR-2026-02_api_latency.md",
           "policies/security_compliance.md",
           "commercial/support_sla.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "engineering/firmware_release_notes.md"
+          "engineering/network_requirements.md"
         ],
+        "latency_ms": 13.48,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -400,11 +435,12 @@
       "rerank": {
         "top_docs": [
           "policies/employee_handbook.md",
+          "incidents/IR-2026-02_api_latency.md",
           "policies/security_compliance.md",
-          "commercial/support_sla.md",
-          "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-07_lakeside.md"
+          "policies/travel_and_expenses.md",
+          "commercial/support_sla.md"
         ],
+        "latency_ms": 466.54,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -416,8 +452,11 @@
         "top_docs": [
           "engineering/fleet_api.md",
           "incidents/IR-2025-07_lakeside.md",
-          "commercial/support_sla.md"
+          "engineering/fleet_api_changelog.md",
+          "commercial/support_sla.md",
+          "commercial/shipping_and_returns.md"
         ],
+        "latency_ms": 0.28,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -426,11 +465,12 @@
       "dense": {
         "top_docs": [
           "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
           "incidents/IR-2025-11_battery_recall.pdf",
-          "commercial/support_sla.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "policies/security_compliance.md"
+          "commercial/shipping_and_returns.md"
         ],
+        "latency_ms": 10.64,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -439,11 +479,12 @@
       "hybrid": {
         "top_docs": [
           "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
           "incidents/IR-2025-07_lakeside.md",
-          "commercial/support_sla.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "policies/security_compliance.md"
+          "incidents/IR-2026-02_api_latency.md",
+          "commercial/shipping_and_returns.md"
         ],
+        "latency_ms": 20.56,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -452,11 +493,12 @@
       "rerank": {
         "top_docs": [
           "engineering/fleet_api.md",
+          "commercial/shipping_and_returns.md",
+          "engineering/fleet_api_changelog.md",
           "policies/security_compliance.md",
-          "incidents/IR-2025-07_lakeside.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "engineering/firmware_release_notes.md"
+          "incidents/IR-2026-02_api_latency.md"
         ],
+        "latency_ms": 950.62,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -467,10 +509,12 @@
       "bm25": {
         "top_docs": [
           "products/sweep_s1.md",
+          "products/dock_d2.md",
           "commercial/pricing_2025.md",
-          "policies/security_compliance.md",
-          "engineering/fleet_api.md"
+          "commercial/shipping_and_returns.md",
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 0.15,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -479,11 +523,12 @@
       "dense": {
         "top_docs": [
           "products/sweep_s1.md",
+          "engineering/hardware_maintenance.md",
+          "engineering/network_requirements.md",
           "products/courier_c3.md",
-          "commercial/pricing_2025.md",
-          "engineering/firmware_release_notes.md",
-          "products/courier_c2.md"
+          "products/dock_d2.md"
         ],
+        "latency_ms": 9.21,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -492,11 +537,12 @@
       "hybrid": {
         "top_docs": [
           "products/sweep_s1.md",
+          "products/dock_d2.md",
+          "engineering/hardware_maintenance.md",
           "commercial/pricing_2025.md",
-          "policies/security_compliance.md",
-          "engineering/fleet_api.md",
-          "products/courier_c3.md"
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 10.79,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -505,11 +551,12 @@
       "rerank": {
         "top_docs": [
           "products/sweep_s1.md",
-          "commercial/pricing_2025.md",
-          "engineering/fleet_api.md",
-          "products/courier_c2.md",
-          "policies/security_compliance.md"
+          "products/dock_d2.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 689.82,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -520,11 +567,12 @@
       "bm25": {
         "top_docs": [
           "commercial/support_sla.md",
+          "products/dock_d2.md",
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
-          "products/courier_c3.md",
-          "engineering/firmware_release_notes.md"
+          "policies/data_privacy_hipaa.md"
         ],
+        "latency_ms": 0.33,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -534,23 +582,25 @@
         "top_docs": [
           "commercial/price_update_2026.md",
           "products/courier_c2.md",
+          "products/courier_c3_pro.md",
           "products/courier_c3.md",
-          "commercial/pricing_2025.md",
-          "engineering/firmware_release_notes.md"
+          "commercial/pricing_2025.md"
         ],
+        "latency_ms": 12.31,
         "hit@5": 0.0,
         "recall@5": 0.0,
-        "mrr": 0.16666666666666666,
+        "mrr": 0.14285714285714285,
         "ndcg@5": 0.0
       },
       "hybrid": {
         "top_docs": [
           "commercial/price_update_2026.md",
           "commercial/support_sla.md",
+          "products/courier_c3_pro.md",
           "products/courier_c3.md",
-          "products/courier_c2.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "products/courier_c2.md"
         ],
+        "latency_ms": 14.02,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -560,13 +610,14 @@
         "top_docs": [
           "commercial/price_update_2026.md",
           "products/courier_c3.md",
+          "products/courier_c3_pro.md",
           "engineering/firmware_release_notes.md",
-          "products/courier_c2.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "products/courier_c2.md"
         ],
+        "latency_ms": 1046.5,
         "hit@5": 0.0,
         "recall@5": 0.0,
-        "mrr": 0.16666666666666666,
+        "mrr": 0.14285714285714285,
         "ndcg@5": 0.0
       }
     },
@@ -575,10 +626,11 @@
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
           "engineering/firmware_release_notes.md",
+          "commercial/shipping_and_returns.md",
           "engineering/fleet_api.md",
-          "policies/security_compliance.md",
-          "products/courier_c3.md"
+          "engineering/fleet_api_changelog.md"
         ],
+        "latency_ms": 0.24,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -587,11 +639,12 @@
       "dense": {
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
           "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "commercial/support_sla.md",
-          "products/courier_c2.md"
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2026-02_api_latency.md"
         ],
+        "latency_ms": 16.67,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -601,10 +654,11 @@
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
           "engineering/firmware_release_notes.md",
-          "engineering/fleet_api.md",
-          "products/courier_c3.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/shipping_and_returns.md",
+          "engineering/fleet_api_changelog.md"
         ],
+        "latency_ms": 16.03,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -615,9 +669,10 @@
           "incidents/IR-2025-07_lakeside.md",
           "engineering/firmware_release_notes.md",
           "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c2.md",
-          "commercial/support_sla.md"
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
         ],
+        "latency_ms": 973.34,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -631,8 +686,9 @@
           "commercial/pricing_2025.md",
           "products/courier_c2.md",
           "products/courier_c3.md",
-          "policies/security_compliance.md"
+          "products/dock_d2.md"
         ],
+        "latency_ms": 0.2,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -643,9 +699,10 @@
           "engineering/firmware_release_notes.md",
           "products/courier_c2.md",
           "products/courier_c3.md",
-          "commercial/pricing_2025.md",
-          "commercial/price_update_2026.md"
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md"
         ],
+        "latency_ms": 11.8,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -657,8 +714,9 @@
           "products/courier_c2.md",
           "products/courier_c3.md",
           "commercial/pricing_2025.md",
-          "policies/security_compliance.md"
+          "products/courier_c3_pro.md"
         ],
+        "latency_ms": 16.4,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -670,8 +728,9 @@
           "products/courier_c2.md",
           "products/courier_c3.md",
           "commercial/pricing_2025.md",
-          "commercial/price_update_2026.md"
+          "products/courier_c3_pro.md"
         ],
+        "latency_ms": 549.39,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -687,6 +746,7 @@
           "engineering/firmware_release_notes.md",
           "commercial/pricing_2025.md"
         ],
+        "latency_ms": 0.21,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -696,10 +756,11 @@
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
           "commercial/support_sla.md",
-          "commercial/pricing_2025.md",
-          "commercial/price_update_2026.md",
-          "engineering/fleet_api.md"
+          "commercial/partner_reseller_program.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md"
         ],
+        "latency_ms": 12.03,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -710,9 +771,10 @@
           "incidents/IR-2025-07_lakeside.md",
           "commercial/support_sla.md",
           "commercial/pricing_2025.md",
-          "engineering/fleet_api.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "products/courier_c2.md",
+          "engineering/firmware_release_notes.md"
         ],
+        "latency_ms": 23.23,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -722,10 +784,11 @@
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
           "commercial/support_sla.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
           "commercial/pricing_2025.md",
-          "engineering/firmware_release_notes.md",
-          "products/courier_c2.md"
+          "engineering/firmware_release_notes.md"
         ],
+        "latency_ms": 547.59,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -737,10 +800,11 @@
         "top_docs": [
           "incidents/IR-2025-11_battery_recall.pdf",
           "policies/employee_handbook.md",
-          "products/sweep_s1.md",
+          "commercial/leasing_and_raas.md",
           "commercial/support_sla.md",
-          "engineering/firmware_release_notes.md"
+          "products/sweep_s1.md"
         ],
+        "latency_ms": 0.26,
         "hit@5": 1.0,
         "recall@5": 0.5,
         "mrr": 1.0,
@@ -751,26 +815,28 @@
           "incidents/IR-2025-11_battery_recall.pdf",
           "incidents/IR-2025-07_lakeside.md",
           "commercial/support_sla.md",
-          "engineering/fleet_api.md",
-          "policies/security_compliance.md"
-        ],
-        "hit@5": 1.0,
-        "recall@5": 1.0,
-        "mrr": 1.0,
-        "ndcg@5": 0.8772153153380493
-      },
-      "hybrid": {
-        "top_docs": [
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "commercial/support_sla.md",
-          "policies/security_compliance.md",
-          "incidents/IR-2025-07_lakeside.md",
+          "engineering/fleet_api_changelog.md",
           "engineering/fleet_api.md"
         ],
+        "latency_ms": 12.28,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
         "ndcg@5": 0.8503449055347546
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 17.67,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
       },
       "rerank": {
         "top_docs": [
@@ -778,8 +844,9 @@
           "commercial/support_sla.md",
           "policies/security_compliance.md",
           "engineering/fleet_api.md",
-          "incidents/IR-2025-07_lakeside.md"
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 1166.82,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -792,9 +859,10 @@
           "incidents/IR-2025-07_lakeside.md",
           "commercial/price_update_2026.md",
           "engineering/firmware_release_notes.md",
-          "engineering/fleet_api.md",
-          "products/courier_c3.md"
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2026-02_api_latency.md"
         ],
+        "latency_ms": 0.26,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -803,37 +871,40 @@
       "dense": {
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
           "engineering/fleet_api.md",
-          "engineering/firmware_release_notes.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "commercial/support_sla.md"
+          "incidents/IR-2024-09_mercy_wifi.md"
         ],
+        "latency_ms": 14.81,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/fleet_api_changelog.md"
+        ],
+        "latency_ms": 18.48,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
         "ndcg@5": 0.9197207891481876
       },
-      "hybrid": {
-        "top_docs": [
-          "incidents/IR-2025-07_lakeside.md",
-          "engineering/firmware_release_notes.md",
-          "engineering/fleet_api.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "commercial/support_sla.md"
-        ],
-        "hit@5": 1.0,
-        "recall@5": 1.0,
-        "mrr": 1.0,
-        "ndcg@5": 1.0
-      },
       "rerank": {
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
           "engineering/firmware_release_notes.md",
-          "engineering/fleet_api.md",
-          "products/courier_c2.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md"
         ],
+        "latency_ms": 554.95,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -844,11 +915,12 @@
       "bm25": {
         "top_docs": [
           "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
           "commercial/price_update_2026.md",
-          "products/courier_c3.md",
           "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c2.md"
+          "products/courier_c3.md"
         ],
+        "latency_ms": 0.28,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -858,10 +930,11 @@
         "top_docs": [
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
           "products/courier_c2.md",
-          "products/courier_c3.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "products/courier_c3.md"
         ],
+        "latency_ms": 14.93,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -870,52 +943,56 @@
       "hybrid": {
         "top_docs": [
           "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
           "commercial/pricing_2025.md",
           "products/courier_c3.md",
-          "products/courier_c2.md",
           "incidents/IR-2025-11_battery_recall.pdf"
         ],
+        "latency_ms": 16.04,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 0.5,
-        "ndcg@5": 0.6309297535714575
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
       },
       "rerank": {
         "top_docs": [
           "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
           "commercial/pricing_2025.md",
           "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c2.md",
-          "products/courier_c3.md"
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 1093.83,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 0.5,
-        "ndcg@5": 0.6309297535714575
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
       }
     },
     "num-02": {
       "bm25": {
         "top_docs": [
+          "products/courier_c3_pro.md",
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
           "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c3.md",
-          "products/courier_c2.md"
+          "engineering/fleet_api_changelog.md"
         ],
+        "latency_ms": 0.26,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 1.0,
-        "ndcg@5": 1.0
+        "mrr": 0.5,
+        "ndcg@5": 0.6934264036172708
       },
       "dense": {
         "top_docs": [
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
-          "products/courier_c3.md",
-          "products/courier_c2.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "products/courier_c3_pro.md",
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3.md"
         ],
+        "latency_ms": 13.15,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -924,28 +1001,30 @@
       "hybrid": {
         "top_docs": [
           "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
           "commercial/pricing_2025.md",
-          "products/courier_c3.md",
           "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c2.md"
+          "products/courier_c3.md"
         ],
+        "latency_ms": 14.47,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
-        "ndcg@5": 1.0
+        "ndcg@5": 0.9197207891481876
       },
       "rerank": {
         "top_docs": [
           "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
           "commercial/pricing_2025.md",
           "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c2.md",
-          "products/courier_c3.md"
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 1028.63,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
-        "ndcg@5": 1.0
+        "ndcg@5": 0.9197207891481876
       }
     },
     "num-03": {
@@ -953,10 +1032,11 @@
         "top_docs": [
           "commercial/pricing_2025.md",
           "commercial/price_update_2026.md",
-          "commercial/support_sla.md",
-          "policies/security_compliance.md",
-          "policies/employee_handbook.md"
+          "policies/data_privacy_hipaa.md",
+          "products/dock_d2.md",
+          "commercial/support_sla.md"
         ],
+        "latency_ms": 0.28,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -967,9 +1047,10 @@
           "commercial/pricing_2025.md",
           "commercial/support_sla.md",
           "commercial/price_update_2026.md",
-          "policies/security_compliance.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "commercial/leasing_and_raas.md",
+          "policies/security_compliance.md"
         ],
+        "latency_ms": 12.11,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.3333333333333333,
@@ -980,9 +1061,10 @@
           "commercial/pricing_2025.md",
           "commercial/price_update_2026.md",
           "commercial/support_sla.md",
-          "policies/security_compliance.md",
-          "policies/employee_handbook.md"
+          "commercial/leasing_and_raas.md",
+          "policies/data_privacy_hipaa.md"
         ],
+        "latency_ms": 12.88,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -992,10 +1074,11 @@
         "top_docs": [
           "commercial/pricing_2025.md",
           "commercial/price_update_2026.md",
+          "commercial/leasing_and_raas.md",
           "commercial/support_sla.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "policies/security_compliance.md"
+          "products/dock_d2.md"
         ],
+        "latency_ms": 521.33,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -1007,10 +1090,11 @@
         "top_docs": [
           "commercial/pricing_2025.md",
           "commercial/price_update_2026.md",
+          "commercial/leasing_and_raas.md",
           "commercial/support_sla.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c3.md"
+          "products/courier_c3_pro.md"
         ],
+        "latency_ms": 0.35,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1019,24 +1103,26 @@
       "dense": {
         "top_docs": [
           "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
           "commercial/pricing_2025.md",
-          "products/courier_c3.md",
-          "products/courier_c2.md",
-          "commercial/support_sla.md"
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3.md"
         ],
+        "latency_ms": 18.83,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 0.5,
-        "ndcg@5": 0.6309297535714575
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
       },
       "hybrid": {
         "top_docs": [
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
-          "commercial/support_sla.md",
-          "products/courier_c3.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3_pro.md",
+          "commercial/support_sla.md"
         ],
+        "latency_ms": 21.35,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -1045,15 +1131,16 @@
       "rerank": {
         "top_docs": [
           "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/leasing_and_raas.md",
           "commercial/pricing_2025.md",
-          "products/courier_c2.md",
-          "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c3.md"
+          "commercial/shipping_and_returns.md"
         ],
+        "latency_ms": 1087.97,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 0.5,
-        "ndcg@5": 0.6309297535714575
+        "mrr": 0.25,
+        "ndcg@5": 0.43067655807339306
       }
     },
     "num-05": {
@@ -1061,10 +1148,11 @@
         "top_docs": [
           "incidents/IR-2025-11_battery_recall.pdf",
           "commercial/support_sla.md",
+          "policies/travel_and_expenses.md",
           "incidents/IR-2025-07_lakeside.md",
-          "products/courier_c3.md",
-          "products/courier_c2.md"
+          "products/courier_c3.md"
         ],
+        "latency_ms": 0.19,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1074,10 +1162,11 @@
         "top_docs": [
           "incidents/IR-2025-11_battery_recall.pdf",
           "commercial/support_sla.md",
+          "commercial/shipping_and_returns.md",
           "incidents/IR-2025-07_lakeside.md",
-          "policies/security_compliance.md",
-          "products/courier_c3.md"
+          "policies/travel_and_expenses.md"
         ],
+        "latency_ms": 15.22,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1087,10 +1176,11 @@
         "top_docs": [
           "incidents/IR-2025-11_battery_recall.pdf",
           "commercial/support_sla.md",
-          "products/courier_c3.md",
           "policies/security_compliance.md",
-          "incidents/IR-2025-07_lakeside.md"
+          "products/courier_c3.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
         ],
+        "latency_ms": 14.36,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1100,10 +1190,11 @@
         "top_docs": [
           "incidents/IR-2025-11_battery_recall.pdf",
           "commercial/support_sla.md",
-          "policies/security_compliance.md",
-          "products/courier_c2.md",
-          "incidents/IR-2025-07_lakeside.md"
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/shipping_and_returns.md",
+          "policies/security_compliance.md"
         ],
+        "latency_ms": 1022.95,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1114,15 +1205,16 @@
       "bm25": {
         "top_docs": [
           "products/courier_c2.md",
+          "products/courier_c3_pro.md",
           "commercial/price_update_2026.md",
           "products/courier_c3.md",
-          "commercial/pricing_2025.md",
-          "commercial/support_sla.md"
+          "products/dock_d2.md"
         ],
+        "latency_ms": 0.24,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
-        "ndcg@5": 1.0
+        "ndcg@5": 0.9197207891481876
       },
       "dense": {
         "top_docs": [
@@ -1130,8 +1222,9 @@
           "products/courier_c2.md",
           "products/courier_c3.md",
           "commercial/price_update_2026.md",
-          "engineering/firmware_release_notes.md"
+          "products/courier_c3_pro.md"
         ],
+        "latency_ms": 17.3,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -1141,27 +1234,29 @@
         "top_docs": [
           "products/courier_c2.md",
           "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
           "products/courier_c3.md",
-          "commercial/price_update_2026.md",
-          "engineering/firmware_release_notes.md"
+          "commercial/price_update_2026.md"
         ],
+        "latency_ms": 17.82,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
-        "ndcg@5": 0.8772153153380493
+        "ndcg@5": 0.8503449055347546
       },
       "rerank": {
         "top_docs": [
           "products/courier_c2.md",
+          "products/courier_c3_pro.md",
           "products/courier_c3.md",
           "commercial/price_update_2026.md",
-          "commercial/pricing_2025.md",
-          "engineering/firmware_release_notes.md"
+          "commercial/pricing_2025.md"
         ],
+        "latency_ms": 1118.89,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
-        "ndcg@5": 0.9197207891481876
+        "ndcg@5": 0.8772153153380493
       }
     },
     "num-07": {
@@ -1171,8 +1266,9 @@
           "commercial/pricing_2025.md",
           "engineering/firmware_release_notes.md",
           "incidents/IR-2025-11_battery_recall.pdf",
-          "products/courier_c2.md"
+          "incidents/IR-2024-09_mercy_wifi.md"
         ],
+        "latency_ms": 0.21,
         "hit@5": 1.0,
         "recall@5": 0.6666666666666666,
         "mrr": 1.0,
@@ -1183,35 +1279,38 @@
           "incidents/IR-2025-07_lakeside.md",
           "commercial/pricing_2025.md",
           "commercial/price_update_2026.md",
-          "commercial/support_sla.md",
-          "engineering/fleet_api.md"
+          "commercial/partner_reseller_program.md",
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 12.96,
         "hit@5": 1.0,
-        "recall@5": 1.0,
+        "recall@5": 0.6666666666666666,
         "mrr": 1.0,
-        "ndcg@5": 0.9674679834891693
+        "ndcg@5": 0.7653606369886217
       },
       "hybrid": {
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
           "commercial/pricing_2025.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
           "commercial/support_sla.md",
-          "products/courier_c2.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "policies/travel_and_expenses.md"
         ],
+        "latency_ms": 15.93,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
-        "ndcg@5": 1.0
+        "ndcg@5": 0.9674679834891693
       },
       "rerank": {
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
           "commercial/pricing_2025.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
           "products/courier_c2.md",
-          "commercial/price_update_2026.md",
-          "engineering/firmware_release_notes.md"
+          "commercial/price_update_2026.md"
         ],
+        "latency_ms": 631.26,
         "hit@5": 1.0,
         "recall@5": 0.6666666666666666,
         "mrr": 1.0,
@@ -1223,10 +1322,11 @@
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
           "policies/employee_handbook.md",
-          "engineering/fleet_api.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
           "engineering/firmware_release_notes.md",
-          "products/sweep_s1.md"
+          "products/dock_d2.md"
         ],
+        "latency_ms": 0.14,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1235,11 +1335,12 @@
       "dense": {
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
           "commercial/support_sla.md",
-          "engineering/fleet_api.md",
-          "policies/employee_handbook.md",
-          "policies/security_compliance.md"
+          "commercial/shipping_and_returns.md"
         ],
+        "latency_ms": 17.04,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1248,11 +1349,12 @@
       "hybrid": {
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2026-02_api_latency.md",
           "engineering/fleet_api.md",
-          "policies/employee_handbook.md",
-          "commercial/support_sla.md",
-          "engineering/firmware_release_notes.md"
+          "policies/employee_handbook.md"
         ],
+        "latency_ms": 20.87,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1261,11 +1363,12 @@
       "rerank": {
         "top_docs": [
           "incidents/IR-2025-07_lakeside.md",
-          "engineering/fleet_api.md",
-          "products/sweep_s1.md",
-          "policies/employee_handbook.md",
-          "engineering/firmware_release_notes.md"
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "products/dock_d2.md",
+          "engineering/fleet_api.md"
         ],
+        "latency_ms": 502.13,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1278,9 +1381,10 @@
           "commercial/pricing_2025.md",
           "commercial/support_sla.md",
           "commercial/price_update_2026.md",
-          "products/courier_c3.md",
-          "policies/security_compliance.md"
+          "policies/data_privacy_hipaa.md",
+          "products/dock_d2.md"
         ],
+        "latency_ms": 0.17,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.3333333333333333,
@@ -1290,36 +1394,39 @@
         "top_docs": [
           "commercial/pricing_2025.md",
           "commercial/support_sla.md",
+          "policies/data_privacy_hipaa.md",
           "commercial/price_update_2026.md",
-          "policies/security_compliance.md",
-          "policies/employee_handbook.md"
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 10.22,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 0.3333333333333333,
-        "ndcg@5": 0.5
+        "mrr": 0.25,
+        "ndcg@5": 0.43067655807339306
       },
       "hybrid": {
         "top_docs": [
           "commercial/pricing_2025.md",
           "commercial/support_sla.md",
+          "policies/data_privacy_hipaa.md",
           "commercial/price_update_2026.md",
-          "policies/security_compliance.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 15.11,
         "hit@5": 1.0,
         "recall@5": 1.0,
-        "mrr": 0.3333333333333333,
-        "ndcg@5": 0.5
+        "mrr": 0.25,
+        "ndcg@5": 0.43067655807339306
       },
       "rerank": {
         "top_docs": [
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
-          "commercial/support_sla.md",
-          "policies/security_compliance.md",
-          "policies/employee_handbook.md"
+          "policies/data_privacy_hipaa.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md"
         ],
+        "latency_ms": 522.85,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1332,9 +1439,10 @@
           "commercial/pricing_2025.md",
           "commercial/price_update_2026.md",
           "commercial/support_sla.md",
-          "policies/security_compliance.md",
-          "engineering/firmware_release_notes.md"
+          "products/dock_d2.md",
+          "policies/data_privacy_hipaa.md"
         ],
+        "latency_ms": 0.16,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -1345,9 +1453,10 @@
           "commercial/pricing_2025.md",
           "commercial/price_update_2026.md",
           "commercial/support_sla.md",
-          "policies/employee_handbook.md",
-          "engineering/firmware_release_notes.md"
+          "policies/data_privacy_hipaa.md",
+          "commercial/leasing_and_raas.md"
         ],
+        "latency_ms": 13.59,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -1358,9 +1467,10 @@
           "commercial/pricing_2025.md",
           "commercial/price_update_2026.md",
           "commercial/support_sla.md",
-          "policies/security_compliance.md",
-          "policies/employee_handbook.md"
+          "policies/data_privacy_hipaa.md",
+          "products/dock_d2.md"
         ],
+        "latency_ms": 16.98,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -1370,10 +1480,11 @@
         "top_docs": [
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
-          "commercial/support_sla.md",
-          "engineering/firmware_release_notes.md",
-          "policies/security_compliance.md"
+          "products/dock_d2.md",
+          "policies/data_privacy_hipaa.md",
+          "products/courier_c3_pro.md"
         ],
+        "latency_ms": 534.15,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1386,9 +1497,10 @@
           "products/courier_c2.md",
           "commercial/pricing_2025.md",
           "engineering/firmware_release_notes.md",
-          "products/courier_c3.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
           "policies/security_compliance.md"
         ],
+        "latency_ms": 0.23,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1399,9 +1511,10 @@
           "engineering/firmware_release_notes.md",
           "products/courier_c2.md",
           "products/courier_c3.md",
-          "policies/security_compliance.md",
-          "commercial/support_sla.md"
+          "products/courier_c3_pro.md",
+          "engineering/fleet_api_changelog.md"
         ],
+        "latency_ms": 12.31,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 0.5,
@@ -1415,6 +1528,7 @@
           "commercial/pricing_2025.md",
           "policies/security_compliance.md"
         ],
+        "latency_ms": 12.24,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1424,10 +1538,11 @@
         "top_docs": [
           "products/courier_c2.md",
           "engineering/firmware_release_notes.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
           "products/courier_c3.md",
-          "commercial/pricing_2025.md",
-          "commercial/support_sla.md"
+          "commercial/pricing_2025.md"
         ],
+        "latency_ms": 499.88,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1439,10 +1554,11 @@
         "top_docs": [
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
           "products/courier_c2.md",
-          "policies/security_compliance.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "policies/security_compliance.md"
         ],
+        "latency_ms": 0.26,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1452,10 +1568,11 @@
         "top_docs": [
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
           "products/courier_c2.md",
-          "products/courier_c3.md",
-          "engineering/firmware_release_notes.md"
+          "products/courier_c3.md"
         ],
+        "latency_ms": 19.74,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1465,10 +1582,11 @@
         "top_docs": [
           "commercial/price_update_2026.md",
           "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
           "products/courier_c2.md",
-          "products/courier_c3.md",
-          "incidents/IR-2025-11_battery_recall.pdf"
+          "products/courier_c3.md"
         ],
+        "latency_ms": 19.96,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,
@@ -1478,10 +1596,4709 @@
         "top_docs": [
           "commercial/price_update_2026.md",
           "products/courier_c2.md",
+          "products/courier_c3_pro.md",
           "commercial/pricing_2025.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 1219.33,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-11": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md"
+        ],
+        "latency_ms": 0.18,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 18.62,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c3.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 15.23,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/courier_c3.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md"
+        ],
+        "latency_ms": 1018.89,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-12": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "engineering/network_requirements.md",
+          "policies/employee_handbook.md",
+          "products/courier_c3.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
+        ],
+        "latency_ms": 0.45,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "products/courier_c3_pro.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c3.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
+        ],
+        "latency_ms": 15.48,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "engineering/network_requirements.md",
+          "products/courier_c3.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 12.95,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "engineering/network_requirements.md",
+          "products/courier_c3.md",
+          "products/dock_d2.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 555.44,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-13": {
+      "bm25": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "commercial/pricing_2025.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 0.36,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c2.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 13.64,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c2.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/pricing_2025.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 13.22,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c2.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 1026.83,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-14": {
+      "bm25": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "engineering/hardware_maintenance.md",
+          "products/courier_c3_pro.md",
+          "commercial/price_update_2026.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 0.28,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "engineering/hardware_maintenance.md",
+          "products/courier_c3_pro.md",
+          "engineering/network_requirements.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 12.06,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "engineering/hardware_maintenance.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 11.87,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c3_pro.md",
+          "engineering/hardware_maintenance.md",
+          "engineering/network_requirements.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 678.12,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-15": {
+      "bm25": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 0.25,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c3.md",
+          "engineering/hardware_maintenance.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 17.54,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "engineering/hardware_maintenance.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 15.28,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c3.md",
+          "engineering/hardware_maintenance.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 967.94,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-16": {
+      "bm25": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "policies/security_compliance.md",
+          "engineering/fleet_api.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 0.29,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md",
+          "policies/security_compliance.md",
+          "engineering/fleet_api_changelog.md"
+        ],
+        "latency_ms": 13.81,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "policies/security_compliance.md",
+          "commercial/pricing_2025.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 13.64,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 533.93,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-17": {
+      "bm25": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "engineering/hardware_maintenance.md",
+          "policies/travel_and_expenses.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 0.3,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "commercial/leasing_and_raas.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/support_sla.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 14.84,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/leasing_and_raas.md",
+          "engineering/hardware_maintenance.md",
+          "policies/data_privacy_hipaa.md"
+        ],
+        "latency_ms": 11.4,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "commercial/support_sla.md",
+          "commercial/leasing_and_raas.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 500.63,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-18": {
+      "bm25": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "commercial/partner_reseller_program.md",
+          "policies/security_compliance.md",
+          "engineering/network_requirements.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 0.34,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "commercial/partner_reseller_program.md",
+          "policies/employee_handbook.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 14.09,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "commercial/support_sla.md",
+          "policies/employee_handbook.md",
+          "commercial/pricing_2025.md",
+          "policies/travel_and_expenses.md"
+        ],
+        "latency_ms": 10.98,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "commercial/pricing_2025.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 617.79,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-19": {
+      "bm25": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md",
+          "commercial/partner_reseller_program.md",
+          "products/dock_d2.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 0.48,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md",
+          "engineering/hardware_maintenance.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "policies/travel_and_expenses.md"
+        ],
+        "latency_ms": 11.92,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/partner_reseller_program.md",
+          "policies/travel_and_expenses.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 11.13,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "commercial/partner_reseller_program.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/support_sla.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 953.87,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-20": {
+      "bm25": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "engineering/fleet_api.md",
+          "policies/employee_handbook.md",
+          "commercial/support_sla.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 0.53,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/security_compliance.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/shipping_and_returns.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 19.66,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "ndcg@5": 0.43067655807339306
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md",
+          "policies/security_compliance.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 10.81,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "policies/security_compliance.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 560.7,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-21": {
+      "bm25": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "policies/travel_and_expenses.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api_changelog.md"
+        ],
+        "latency_ms": 0.38,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "policies/employee_handbook.md",
+          "policies/travel_and_expenses.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 11.2,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "policies/travel_and_expenses.md"
+        ],
+        "latency_ms": 15.4,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "policies/travel_and_expenses.md",
+          "products/dock_d2.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 1009.64,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-22": {
+      "bm25": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "products/courier_c3.md",
+          "commercial/partner_reseller_program.md",
+          "products/dock_d2.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 0.61,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "commercial/shipping_and_returns.md",
+          "policies/employee_handbook.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 15.73,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "products/courier_c3.md",
+          "commercial/partner_reseller_program.md",
+          "policies/employee_handbook.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 12.07,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "products/dock_d2.md",
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 644.73,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-23": {
+      "bm25": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "engineering/fleet_api_changelog.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/leasing_and_raas.md",
+          "policies/travel_and_expenses.md"
+        ],
+        "latency_ms": 0.25,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "products/courier_c3.md",
+          "engineering/fleet_api_changelog.md",
+          "products/sweep_s1.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 13.35,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "engineering/fleet_api_changelog.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 10.79,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "engineering/fleet_api_changelog.md",
+          "products/sweep_s1.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 650.07,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-24": {
+      "bm25": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "engineering/hardware_maintenance.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2026-02_api_latency.md"
+        ],
+        "latency_ms": 0.42,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "products/sweep_s1.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "policies/security_compliance.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 11.12,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "commercial/shipping_and_returns.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "policies/security_compliance.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 12.78,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "policies/security_compliance.md",
+          "products/sweep_s1.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 913.43,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-25": {
+      "bm25": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "products/courier_c3.md",
+          "commercial/leasing_and_raas.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
+        ],
+        "latency_ms": 0.34,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "products/courier_c3_pro.md",
+          "engineering/firmware_release_notes.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 21.41,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 10.66,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "products/courier_c3.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 445.71,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-26": {
+      "bm25": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/fleet_api.md",
+          "products/courier_c3.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 0.4,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/fleet_api.md",
+          "policies/data_privacy_hipaa.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
+        ],
+        "latency_ms": 14.55,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2026-02_api_latency.md"
+        ],
+        "latency_ms": 13.32,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md",
           "incidents/IR-2025-11_battery_recall.pdf",
           "products/courier_c3.md"
         ],
+        "latency_ms": 479.4,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-27": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/hardware_maintenance.md"
+        ],
+        "latency_ms": 0.28,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "policies/data_privacy_hipaa.md",
+          "engineering/network_requirements.md"
+        ],
+        "latency_ms": 20.85,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/network_requirements.md",
+          "policies/data_privacy_hipaa.md"
+        ],
+        "latency_ms": 11.06,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "policies/data_privacy_hipaa.md",
+          "engineering/network_requirements.md"
+        ],
+        "latency_ms": 599.28,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-28": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c3.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 0.36,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
+        ],
+        "latency_ms": 14.46,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/fleet_api.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
+        ],
+        "latency_ms": 37.92,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 489.75,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-29": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 0.29,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api.md",
+          "engineering/hardware_maintenance.md"
+        ],
+        "latency_ms": 12.47,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api.md",
+          "engineering/hardware_maintenance.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 89.61,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 587.21,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-30": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "products/courier_c3_pro.md",
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 0.31,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 10.27,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 46.89,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 428.16,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-31": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/employee_handbook.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/hardware_maintenance.md"
+        ],
+        "latency_ms": 0.34,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "policies/security_compliance.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 12.76,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 26.14,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 461.91,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-32": {
+      "bm25": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "policies/security_compliance.md",
+          "commercial/partner_reseller_program.md",
+          "engineering/fleet_api.md",
+          "policies/employee_handbook.md"
+        ],
+        "latency_ms": 0.29,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "policies/security_compliance.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 10.16,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "policies/security_compliance.md",
+          "commercial/support_sla.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md"
+        ],
+        "latency_ms": 33.44,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "policies/security_compliance.md",
+          "products/courier_c3_pro.md",
+          "engineering/fleet_api.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 396.7,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-33": {
+      "bm25": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "products/courier_c3.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "policies/security_compliance.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 0.35,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "policies/security_compliance.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 10.45,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "policies/security_compliance.md",
+          "engineering/fleet_api.md",
+          "commercial/partner_reseller_program.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 24.9,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "commercial/partner_reseller_program.md",
+          "policies/security_compliance.md",
+          "engineering/fleet_api.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 610.85,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-34": {
+      "bm25": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "engineering/fleet_api.md",
+          "policies/security_compliance.md",
+          "engineering/network_requirements.md",
+          "policies/travel_and_expenses.md"
+        ],
+        "latency_ms": 0.48,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/security_compliance.md",
+          "commercial/support_sla.md",
+          "policies/data_privacy_hipaa.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/fleet_api_changelog.md"
+        ],
+        "latency_ms": 11.45,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/security_compliance.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/support_sla.md",
+          "commercial/leasing_and_raas.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 16.59,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/security_compliance.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/partner_reseller_program.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 872.54,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    "fact-35": {
+      "bm25": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "products/courier_c3.md",
+          "engineering/hardware_maintenance.md",
+          "policies/employee_handbook.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 0.29,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "engineering/fleet_api.md",
+          "commercial/support_sla.md",
+          "engineering/network_requirements.md"
+        ],
+        "latency_ms": 16.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "products/courier_c3.md",
+          "engineering/hardware_maintenance.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 26.41,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/pricing_2025.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 496.14,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-36": {
+      "bm25": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "commercial/pricing_2025.md",
+          "engineering/fleet_api_changelog.md",
+          "engineering/network_requirements.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "commercial/support_sla.md",
+          "policies/security_compliance.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 10.58,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "policies/security_compliance.md",
+          "commercial/support_sla.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 19.1,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 476.82,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-37": {
+      "bm25": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/network_requirements.md",
+          "policies/employee_handbook.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 0.34,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "policies/employee_handbook.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 12.99,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 18.11,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 475.14,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-38": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "engineering/firmware_release_notes.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 0.37,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c2.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 12.66,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c2.md",
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 14.61,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md",
+          "commercial/shipping_and_returns.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 855.67,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-39": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "products/dock_d2.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
+        ],
+        "latency_ms": 0.33,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "engineering/network_requirements.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 11.82,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "products/courier_c2.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 15.43,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/dock_d2.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 872.28,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-40": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/network_requirements.md",
+          "engineering/fleet_api_changelog.md",
+          "products/courier_c2.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 0.33,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "commercial/partner_reseller_program.md",
+          "incidents/IR-2026-02_api_latency.md"
+        ],
+        "latency_ms": 19.16,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "commercial/partner_reseller_program.md",
+          "incidents/IR-2026-02_api_latency.md"
+        ],
+        "latency_ms": 17.71,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 564.47,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-41": {
+      "bm25": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "engineering/hardware_maintenance.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/courier_c2.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 0.57,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "engineering/hardware_maintenance.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/shipping_and_returns.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 14.14,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "engineering/hardware_maintenance.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "policies/security_compliance.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
+        ],
+        "latency_ms": 17.17,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "commercial/shipping_and_returns.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 647.78,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "fact-42": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "engineering/fleet_api.md",
+          "policies/travel_and_expenses.md",
+          "products/courier_c3_pro.md",
+          "engineering/network_requirements.md"
+        ],
+        "latency_ms": 0.31,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/network_requirements.md"
+        ],
+        "latency_ms": 12.76,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/network_requirements.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 16.31,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "engineering/network_requirements.md",
+          "products/dock_d2.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 471.87,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-06": {
+      "bm25": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "products/courier_c3.md",
+          "policies/travel_and_expenses.md"
+        ],
+        "latency_ms": 0.55,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      },
+      "dense": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "products/courier_c2.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 16.05,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "commercial/shipping_and_returns.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 29.71,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "rerank": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "products/courier_c2.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 927.48,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      }
+    },
+    "multi-07": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/support_sla.md",
+          "products/courier_c2.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 0.45,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "dense": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "commercial/support_sla.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 16.12,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/support_sla.md",
+          "engineering/network_requirements.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 25.63,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c2.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 451.81,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      }
+    },
+    "multi-08": {
+      "bm25": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "policies/data_privacy_hipaa.md"
+        ],
+        "latency_ms": 0.54,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/network_requirements.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "policies/security_compliance.md",
+          "policies/data_privacy_hipaa.md"
+        ],
+        "latency_ms": 17.72,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/network_requirements.md",
+          "policies/data_privacy_hipaa.md",
+          "products/courier_c3.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 22.93,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/network_requirements.md",
+          "policies/security_compliance.md",
+          "products/dock_d2.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 537.83,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-09": {
+      "bm25": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "commercial/support_sla.md",
+          "products/dock_d2.md",
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 0.56,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 21.76,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "commercial/support_sla.md",
+          "products/dock_d2.md",
+          "commercial/leasing_and_raas.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 22.78,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 532.77,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-10": {
+      "bm25": {
+        "top_docs": [
+          "policies/employee_handbook.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 0.61,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/fleet_api.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 15.66,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/fleet_api.md",
+          "engineering/hardware_maintenance.md"
+        ],
+        "latency_ms": 33.02,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/fleet_api_changelog.md"
+        ],
+        "latency_ms": 959.68,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    "multi-11": {
+      "bm25": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "commercial/support_sla.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 1.13,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "commercial/support_sla.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 18.83,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 22.71,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 545.06,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    "multi-12": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 1.17,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 13.3,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6934264036172708
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 16.89,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6509209298071326
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 456.85,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      }
+    },
+    "multi-13": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "products/courier_c3.md",
+          "products/dock_d2.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 1.13,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "products/dock_d2.md",
+          "engineering/network_requirements.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 13.14,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "products/dock_d2.md",
+          "commercial/price_update_2026.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 16.45,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md",
+          "products/courier_c3.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 877.94,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      }
+    },
+    "multi-14": {
+      "bm25": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "policies/data_privacy_hipaa.md"
+        ],
+        "latency_ms": 0.84,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "commercial/support_sla.md",
+          "policies/security_compliance.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 17.85,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md",
+          "policies/security_compliance.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 23.1,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "commercial/support_sla.md",
+          "products/courier_c3_pro.md",
+          "commercial/price_update_2026.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 572.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-15": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/fleet_api_changelog.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 0.66,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 15.26,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 17.73,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2026-02_api_latency.md"
+        ],
+        "latency_ms": 915.68,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-16": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "engineering/fleet_api_changelog.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 0.75,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c2.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 17.27,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "commercial/shipping_and_returns.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 22.98,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 895.12,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-17": {
+      "bm25": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/support_sla.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/travel_and_expenses.md"
+        ],
+        "latency_ms": 0.6,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/support_sla.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 16.11,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/support_sla.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/travel_and_expenses.md"
+        ],
+        "latency_ms": 20.03,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "commercial/partner_reseller_program.md",
+          "commercial/support_sla.md",
+          "engineering/fleet_api_changelog.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 675.66,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-18": {
+      "bm25": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "policies/security_compliance.md",
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "policies/security_compliance.md",
+          "policies/data_privacy_hipaa.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 18.2,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6934264036172708
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "policies/security_compliance.md",
+          "commercial/support_sla.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 22.38,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/security_compliance.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/support_sla.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 485.04,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-19": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 0.44,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 16.41,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md"
+        ],
+        "latency_ms": 24.43,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 923.66,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-20": {
+      "bm25": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "products/sweep_s1.md",
+          "policies/data_privacy_hipaa.md",
+          "products/dock_d2.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 0.52,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/sweep_s1.md",
+          "commercial/shipping_and_returns.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 30.8,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "products/sweep_s1.md",
+          "commercial/pricing_2025.md",
+          "engineering/hardware_maintenance.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 20.32,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "products/sweep_s1.md",
+          "engineering/hardware_maintenance.md",
+          "products/dock_d2.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 673.31,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-21": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/firmware_release_notes.md",
+          "engineering/hardware_maintenance.md"
+        ],
+        "latency_ms": 0.42,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/courier_c3_pro.md",
+          "products/courier_c2.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 21.02,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 68.92,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 902.64,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    "multi-22": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "policies/travel_and_expenses.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 0.38,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "policies/security_compliance.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 16.28,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 16.37,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "policies/data_privacy_hipaa.md"
+        ],
+        "latency_ms": 952.78,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-23": {
+      "bm25": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "policies/data_privacy_hipaa.md",
+          "policies/travel_and_expenses.md",
+          "engineering/fleet_api.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 0.57,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/pricing_2025.md",
+          "policies/security_compliance.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 17.9,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/pricing_2025.md",
+          "policies/security_compliance.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 15.72,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "policies/security_compliance.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 473.37,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      }
+    },
+    "multi-24": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "engineering/network_requirements.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/shipping_and_returns.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 0.41,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "engineering/network_requirements.md",
+          "commercial/shipping_and_returns.md",
+          "products/courier_c3_pro.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 15.97,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "engineering/network_requirements.md",
+          "commercial/shipping_and_returns.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 16.91,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/network_requirements.md",
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c2.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 517.98,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-25": {
+      "bm25": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "products/sweep_s1.md",
+          "commercial/partner_reseller_program.md",
+          "commercial/support_sla.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 0.48,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "commercial/shipping_and_returns.md",
+          "products/sweep_s1.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 17.4,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md",
+          "products/sweep_s1.md",
+          "commercial/partner_reseller_program.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 14.64,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "products/sweep_s1.md",
+          "commercial/support_sla.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 640.92,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "multi-26": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/network_requirements.md",
+          "engineering/fleet_api_changelog.md"
+        ],
+        "latency_ms": 0.54,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/security_compliance.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/network_requirements.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 16.02,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/network_requirements.md",
+          "engineering/firmware_release_notes.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 18.99,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "policies/security_compliance.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 993.95,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-09": {
+      "bm25": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/dock_d2.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 0.56,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 20.16,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 16.01,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 907.11,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-10": {
+      "bm25": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 0.51,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 13.85,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3_pro.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 16.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 475.72,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6934264036172708
+      }
+    },
+    "num-11": {
+      "bm25": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 0.56,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 17.33,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md",
+          "products/courier_c2.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 19.2,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/shipping_and_returns.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/price_update_2026.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 974.81,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-12": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 0.35,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 11.71,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/price_update_2026.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 12.7,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9674679834891693
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 922.45,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-13": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/partner_reseller_program.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 0.42,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6934264036172708
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "commercial/partner_reseller_program.md",
+          "products/courier_c3_pro.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 23.6,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/partner_reseller_program.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 23.62,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c2.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 558.45,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    "num-14": {
+      "bm25": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "products/courier_c3.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "incidents/IR-2025-11_battery_recall.pdf"
+        ],
+        "latency_ms": 0.43,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 13.84,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "commercial/price_update_2026.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 17.38,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 904.42,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-15": {
+      "bm25": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "products/dock_d2.md",
+          "commercial/support_sla.md",
+          "policies/security_compliance.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 0.31,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/leasing_and_raas.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 16.99,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "products/dock_d2.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 24.16,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/shipping_and_returns.md",
+          "products/dock_d2.md",
+          "products/courier_c3_pro.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 626.15,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-16": {
+      "bm25": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "engineering/hardware_maintenance.md",
+          "engineering/firmware_release_notes.md",
+          "policies/employee_handbook.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 0.29,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "engineering/fleet_api.md",
+          "engineering/network_requirements.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 15.06,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/partner_reseller_program.md",
+          "engineering/hardware_maintenance.md"
+        ],
+        "latency_ms": 28.05,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/partner_reseller_program.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 958.28,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-17": {
+      "bm25": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "commercial/pricing_2025.md",
+          "engineering/hardware_maintenance.md",
+          "policies/employee_handbook.md",
+          "policies/data_privacy_hipaa.md"
+        ],
+        "latency_ms": 0.2,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md",
+          "policies/employee_handbook.md"
+        ],
+        "latency_ms": 16.94,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 16.18,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "policies/travel_and_expenses.md",
+          "policies/employee_handbook.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/support_sla.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 594.16,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-18": {
+      "bm25": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "policies/security_compliance.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 0.26,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "policies/data_privacy_hipaa.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 19.27,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6240505200038379
+      },
+      "hybrid": {
+        "top_docs": [
+          "policies/data_privacy_hipaa.md",
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "engineering/fleet_api.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 20.19,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "policies/data_privacy_hipaa.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 948.14,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6934264036172708
+      }
+    },
+    "num-19": {
+      "bm25": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md",
+          "commercial/partner_reseller_program.md",
+          "engineering/fleet_api.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 0.39,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 18.27,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/support_sla.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 20.85,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "commercial/shipping_and_returns.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 910.89,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-20": {
+      "bm25": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3_pro.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 0.36,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9469024295259745
+      },
+      "dense": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 18.93,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/dock_d2.md",
+          "commercial/price_update_2026.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 18.44,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9674679834891693
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 910.34,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8854598815714874
+      }
+    },
+    "num-21": {
+      "bm25": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/fleet_api.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 0.43,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 16.43,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "commercial/pricing_2025.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 23.87,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/support_sla.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 530.43,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      }
+    },
+    "num-22": {
+      "bm25": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "commercial/pricing_2025.md",
+          "products/dock_d2.md",
+          "commercial/support_sla.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 0.57,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/support_sla.md",
+          "commercial/partner_reseller_program.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 13.84,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5437713091520254
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/partner_reseller_program.md",
+          "commercial/support_sla.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 16.05,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6240505200038379
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "commercial/pricing_2025.md",
+          "commercial/partner_reseller_program.md",
+          "commercial/support_sla.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 465.45,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      }
+    },
+    "num-23": {
+      "bm25": {
+        "top_docs": [
+          "products/sweep_s1.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 0.63,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "dense": {
+        "top_docs": [
+          "products/sweep_s1.md",
+          "engineering/hardware_maintenance.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/shipping_and_returns.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 15.67,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/sweep_s1.md",
+          "engineering/hardware_maintenance.md",
+          "commercial/leasing_and_raas.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 16.83,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/hardware_maintenance.md",
+          "products/sweep_s1.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/leasing_and_raas.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 893.2,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "num-24": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "products/dock_d2.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 0.36,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 16.96,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 17.45,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/fleet_api.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 512.99,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-05": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "products/dock_d2.md",
+          "products/courier_c2.md",
+          "incidents/IR-2026-02_api_latency.md"
+        ],
+        "latency_ms": 0.2,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 10.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 21.6,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 442.84,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-06": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/hardware_maintenance.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md"
+        ],
+        "latency_ms": 0.19,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 12.09,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 23.96,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 450.85,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-07": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "products/dock_d2.md",
+          "commercial/leasing_and_raas.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 0.21,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "products/courier_c2.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 8.65,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "products/courier_c3.md",
+          "products/courier_c2.md",
+          "commercial/price_update_2026.md"
+        ],
+        "latency_ms": 12.42,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c3_pro.md",
+          "commercial/shipping_and_returns.md",
+          "products/courier_c2.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 883.19,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-08": {
+      "bm25": {
+        "top_docs": [
+          "commercial/price_update_2026.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/partner_reseller_program.md",
+          "products/courier_c2.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 0.13,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/partner_reseller_program.md",
+          "policies/data_privacy_hipaa.md"
+        ],
+        "latency_ms": 8.8,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/partner_reseller_program.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/price_update_2026.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 10.83,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/leasing_and_raas.md",
+          "commercial/price_update_2026.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/fleet_api.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 451.3,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-09": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c2.md",
+          "products/courier_c3.md",
+          "products/dock_d2.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 0.19,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c2.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 13.87,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c3.md",
+          "products/courier_c2.md",
+          "products/courier_c3_pro.md",
+          "commercial/pricing_2025.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 11.82,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c2.md",
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 879.74,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    "time-10": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "policies/employee_handbook.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 0.35,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.16666666666666666,
+        "ndcg@5": 0.0
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 11.7,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/fleet_api_changelog.md",
+          "engineering/firmware_release_notes.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 12.08,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "engineering/fleet_api_changelog.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 410.03,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    "time-11": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api_changelog.md"
+        ],
+        "latency_ms": 0.62,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "dense": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "commercial/shipping_and_returns.md"
+        ],
+        "latency_ms": 17.79,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "commercial/support_sla.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/leasing_and_raas.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 32.57,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "commercial/support_sla.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api_changelog.md"
+        ],
+        "latency_ms": 463.87,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
+      }
+    },
+    "time-12": {
+      "bm25": {
+        "top_docs": [
+          "products/courier_c2.md",
+          "products/courier_c3_pro.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 0.39,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "ndcg@5": 0.5012658353418871
+      },
+      "dense": {
+        "top_docs": [
+          "products/courier_c2.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md",
+          "products/courier_c3_pro.md"
+        ],
+        "latency_ms": 14.95,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6934264036172708
+      },
+      "hybrid": {
+        "top_docs": [
+          "products/courier_c2.md",
+          "commercial/pricing_2025.md",
+          "products/courier_c3_pro.md",
+          "products/courier_c3.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 14.06,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6509209298071326
+      },
+      "rerank": {
+        "top_docs": [
+          "products/courier_c2.md",
+          "products/courier_c3.md",
+          "products/courier_c3_pro.md",
+          "engineering/firmware_release_notes.md",
+          "commercial/pricing_2025.md"
+        ],
+        "latency_ms": 877.04,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6240505200038379
+      }
+    },
+    "time-13": {
+      "bm25": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/leasing_and_raas.md",
+          "products/dock_d2.md"
+        ],
+        "latency_ms": 0.56,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "commercial/partner_reseller_program.md",
+          "products/dock_d2.md",
+          "commercial/leasing_and_raas.md"
+        ],
+        "latency_ms": 27.49,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/partner_reseller_program.md"
+        ],
+        "latency_ms": 16.85,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/pricing_2025.md",
+          "commercial/price_update_2026.md",
+          "products/courier_c3_pro.md",
+          "products/dock_d2.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 442.39,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-14": {
+      "bm25": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/network_requirements.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 0.53,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/network_requirements.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 21.33,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "engineering/network_requirements.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 15.96,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "incidents/IR-2024-09_mercy_wifi.md",
+          "incidents/IR-2025-07_lakeside.md",
+          "incidents/IR-2026-02_api_latency.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/network_requirements.md"
+        ],
+        "latency_ms": 496.25,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-15": {
+      "bm25": {
+        "top_docs": [
+          "engineering/fleet_api.md",
+          "commercial/support_sla.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "products/courier_c2.md"
+        ],
+        "latency_ms": 0.37,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "dense": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "products/courier_c2.md",
+          "commercial/support_sla.md",
+          "policies/data_privacy_hipaa.md"
+        ],
+        "latency_ms": 18.32,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "products/courier_c2.md",
+          "commercial/support_sla.md",
+          "products/courier_c3.md"
+        ],
+        "latency_ms": 17.3,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "engineering/fleet_api_changelog.md",
+          "products/courier_c2.md",
+          "incidents/IR-2025-11_battery_recall.pdf",
+          "policies/security_compliance.md",
+          "incidents/IR-2025-07_lakeside.md"
+        ],
+        "latency_ms": 894.6,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "time-16": {
+      "bm25": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "commercial/price_update_2026.md",
+          "engineering/fleet_api_changelog.md",
+          "policies/security_compliance.md",
+          "engineering/fleet_api.md"
+        ],
+        "latency_ms": 0.49,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "dense": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md",
+          "engineering/firmware_release_notes.md"
+        ],
+        "latency_ms": 25.68,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "hybrid": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "commercial/price_update_2026.md",
+          "commercial/leasing_and_raas.md",
+          "commercial/shipping_and_returns.md",
+          "commercial/support_sla.md"
+        ],
+        "latency_ms": 23.84,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank": {
+        "top_docs": [
+          "commercial/partner_reseller_program.md",
+          "commercial/price_update_2026.md",
+          "policies/security_compliance.md",
+          "engineering/firmware_release_notes.md",
+          "engineering/fleet_api_changelog.md"
+        ],
+        "latency_ms": 626.64,
         "hit@5": 1.0,
         "recall@5": 1.0,
         "mrr": 1.0,

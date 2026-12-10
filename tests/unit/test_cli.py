@@ -24,7 +24,7 @@ def test_cli_index_and_search(tmp_path, monkeypatch):
 
     res = runner.invoke(cli.app, ["index", "--mode", "bm25"])
     assert res.exit_code == 0
-    assert "12 documents" in res.output
+    assert "24 documents" in res.output
 
     s = runner.invoke(cli.app, ["search", "B-2207", "--mode", "bm25", "-k", "3"])
     assert s.exit_code == 0

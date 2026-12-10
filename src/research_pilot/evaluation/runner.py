@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from collections import defaultdict
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -36,19 +37,30 @@ logger = logging.getLogger(__name__)
 def evaluate_retrieval(
     kb: KnowledgeBase, cases: list[EvalCase], modes: list[str] | None = None, k: int = 5
 ) -> dict[str, Any]:
-    """Document-level retrieval metrics for each available retrieval mode."""
+    """Document-level retrieval metrics and query latency (p50/p95 ms) for each retrieval mode."""
     modes = modes or kb.available_modes
     answerable = [c for c in cases if c.answerable]
     summary: dict[str, dict[str, float]] = {}
     per_case: dict[str, dict[str, Any]] = defaultdict(dict)
-    empty_metrics = {f"hit@{k}": 0.0, f"recall@{k}": 0.0, "mrr": 0.0, f"ndcg@{k}": 0.0}
+    empty_metrics = {
+        f"hit@{k}": 0.0,
+        f"recall@{k}": 0.0,
+        "mrr": 0.0,
+        f"ndcg@{k}": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+    }
     for mode in modes:
         if not answerable:
             summary[mode] = dict(empty_metrics)
             continue
         rows = []
+        latencies_ms: list[float] = []
         for c in answerable:
+            t0 = time.perf_counter()
             hits = kb.search(c.question, k=max(20, k), mode=mode)
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            latencies_ms.append(elapsed_ms)
             docs = ranked_docs([h.chunk.doc_id for h in hits])
             rel = set(c.expected_docs)
             row = {
@@ -58,8 +70,11 @@ def evaluate_retrieval(
                 f"ndcg@{k}": ndcg_at_k(docs, rel, k),
             }
             rows.append(row)
-            per_case[c.id][mode] = {"top_docs": docs[:k], **row}
-        summary[mode] = {m: mean([r[m] for r in rows]) for m in rows[0]}
+            per_case[c.id][mode] = {"top_docs": docs[:k], "latency_ms": round(elapsed_ms, 2), **row}
+        agg = {m: mean([r[m] for r in rows]) for m in rows[0]}
+        agg["p50_ms"] = round(percentile(latencies_ms, 50), 2)
+        agg["p95_ms"] = round(percentile(latencies_ms, 95), 2)
+        summary[mode] = agg
     return {"k": k, "questions": len(answerable), "summary": summary, "per_case": dict(per_case)}
 
 
@@ -170,7 +185,11 @@ def summarize(results: list[CaseResult]) -> dict[str, Any]:
 
 def _fmt(v: Any) -> str:
     if isinstance(v, float):
-        return f"{v:.3f}" if v < 10 else f"{v:,.0f}"
+        if v >= 100:
+            return f"{v:,.1f}"
+        if v >= 10:
+            return f"{v:.1f}"
+        return f"{v:.3f}"
     return str(v)
 
 

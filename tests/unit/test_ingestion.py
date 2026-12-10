@@ -35,7 +35,7 @@ def test_chunks_never_cross_sections_and_ids_are_stable():
 
 def test_load_directory_reads_markdown_and_pdf():
     docs = {d.doc_id: d for d in load_directory(CORPUS)}
-    assert len(docs) == 12
+    assert len(docs) == 24
     pdf = docs["incidents/IR-2025-11_battery_recall.pdf"]
     assert pdf.title.startswith("Incident Report IR-2025-11")
     assert "B-2207" in pdf.text

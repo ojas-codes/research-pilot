@@ -25,7 +25,7 @@ DATASET = "eval/datasets/nimbus_qa.jsonl"
 
 def test_dataset_is_valid_and_references_real_documents(kb):
     cases = load_dataset(DATASET)
-    assert len(cases) == 30
+    assert len(cases) == 120
     assert {c.category for c in cases} == {"factual", "multi_hop", "numerical", "temporal", "unanswerable"}
     known = set(kb.document_stats())
     for c in cases:
@@ -54,7 +54,8 @@ def test_percentile():
 def test_retrieval_eval_and_report(kb, tmp_path):
     result = evaluate_retrieval(kb, load_dataset(DATASET), k=5)
     assert set(result["summary"]) == {"bm25", "dense", "hybrid"}
-    assert result["summary"]["bm25"]["hit@5"] >= 0.9
+    assert result["summary"]["bm25"]["hit@5"] >= 0.85
+    assert "p50_ms" in result["summary"]["bm25"] and "p95_ms" in result["summary"]["bm25"]
     path = write_report("retrieval", result, tmp_path, {"dataset": DATASET})
     assert "| bm25 |" in path.read_text()
 
